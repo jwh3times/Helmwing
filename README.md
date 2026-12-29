@@ -45,6 +45,14 @@ The demo creates four independent repositories and a control directory under a n
 
 Compare [API packet v1](samples/packet-transfers-api.json), [web packet v1](samples/packet-accounting-web.json) and [API packet v2](samples/packet-v2-transfers-api.json). Each report has a matching v1 JSON export. All contributors and the reviewer in these examples are simulated. No agent runs, network calls, pushes or merges occur in the demo.
 
+## Brand kit
+
+Browse the [full Helmwing brand kit](brand/), preview the [visual overview](brand/Helmwing-Overview.png), or read the [12-page brand guide](brand/Helmwing-Brand-Guide.pdf).
+
+[Logos and icons](brand/01-Logo/) · [Design system](brand/02-System/) · [Product mockups](brand/03-Product/) · [Marketing materials](brand/04-Marketing/) · [Brand applications](brand/05-Applications/)
+
+After cloning the repository, open `brand/index.html` in a browser to explore the gallery and interactive mockups offline. No build or server is required.
+
 ## Package map
 
 - [Operator guide](OPERATIONS.md) covers manual use, trust, returns, evidence, export and recovery.
