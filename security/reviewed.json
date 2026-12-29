@@ -1,8 +1,8 @@
 {
   "files": {
     ".cargo/config.toml": "77e9219c27274120197571fd165cbe4121963b5ad3bc0b20b383c86ef0ce6c2b",
-    "Cargo.lock": "10268d4fdb4ce742c375c3b88b823152aaa1321cc24f48ce92549911285fc711",
-    "Cargo.toml": "12e25f422691ac828b48305f9f944692bb303b5b51723af8231a554de2020260",
+    "Cargo.lock": "621ae37f3b588e85cb56b89b10243b19e3037ca1a07dc3898c4263c24bb0d517",
+    "Cargo.toml": "6e1b432d47025812c4fdc96231b479a63888d132cfd5a4c8d1066293692e7c2f",
     "deny.toml": "f141ce80811bfd3480c57da4f9afd518f8656ea8663af3c03bf6582988b6f2b7",
     "rust-toolchain.toml": "aaa1aae7ff57fa760ce7a118a6290660ce160babf77da4d0f4bc8645a63697bd",
     "security/approved.json": "5abfb191c0b79eeaecfe72d7908606599fa9e8fb0f73dd5ca3bf81039aba6812"

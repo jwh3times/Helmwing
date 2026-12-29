@@ -8,7 +8,15 @@
   "seeded": 10,
   "falseBlocks": 0,
   "controls": 5,
-  "trialPlatform": "Linux",
+  "platforms": {
+    "Linux": {
+      "detected": 8,
+      "falseBlocks": 0,
+      "statusP95ms": 143.34,
+      "reportP95ms": 260.646,
+      "sha256": "3210e7100a1ece961126cb4bd0013bcdd445598344614d8395b2db704b69a809"
+    }
+  },
   "teams": 0,
   "reviewers": 0,
   "activeBaseline": {
@@ -51,6 +59,7 @@
     "unaidedHandoff",
     "twoToolCorrection",
     "reviewWithinTwoMinutes",
-    "authorizedStudy"
+    "authorizedStudy",
+    "Windows native evidence"
   ]
 }

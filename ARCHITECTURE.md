@@ -4,7 +4,13 @@ Rust is the implementation for the CLI, evaluator and handoff lifecycle. [ADR 00
 
 Proposed for M0–M5. The CLI is a modular application with a deterministic center. Deploy one process in M0. Use the same planner and evaluator in future service, CI and local deployments.
 
-Increment C uses one Rust binary with modules for contracts, Git inspection, state, handoffs, execution, decisions and reporting. The decision function accepts a snapshot, ledger and timestamp. [Implementation notes](INCREMENT-B.md) describe the actual boundaries. The diagram includes current packet and future service components.
+Increment D uses one Rust binary with modules for contracts, Git inspection, state, handoffs, execution, decisions and reporting. The decision function accepts a snapshot, ledger and timestamp. [Implementation notes](INCREMENT-B.md) describe the actual boundaries. The diagram includes current packet and future service components.
+
+## Local pilot checks
+
+`preflight` enters before the write path. It validates any existing private directories, holds a shared lock on existing state and reuses the project loader, revision checks and Git snapshot builder. It returns setup findings only. `status --against` uses the ordinary locked refresh and compares the saved JSON with the output of the same evaluator used by reports. The review decision remains in Rust.
+
+The Python qualification harness runs the staged binary against disposable checkouts. The [pilot scorer](tools/pilot.py) validates the resulting platform directories with [evidence.py](tools/evidence.py) and combines measurements with operator attestations. It has no path for importing a positive result into the workspace ledger.
 
 ## Runtime view
 

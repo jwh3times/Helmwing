@@ -28,6 +28,7 @@ macro_rules! ensure{($ok:expr,$($arg:tt)*)=>{if !($ok){return Err(invalid(format
 mod contract;
 mod handoff;
 mod maintenance;
+mod preflight;
 fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
@@ -93,6 +94,7 @@ struct Options {
     capture: bool,
     purge: bool,
     apply: String,
+    against: Option<String>,
     timings: bool,
 }
 fn parse(args: Vec<String>) -> Result<Options> {
@@ -128,6 +130,7 @@ fn parse(args: Vec<String>) -> Result<Options> {
             "--authorize" => o.authorize = true,
             "--capture-logs" => o.capture = true,
             "--include-history" => o.purge = true,
+            "--against" => o.against = Some(take()?),
             "--apply" => o.apply = take()?,
             "--timings" => o.timings = true,
             "--workspace" => o.root = take()?,
@@ -159,6 +162,7 @@ fn parse(args: Vec<String>) -> Result<Options> {
                     | "plan"
                     | "cleanup"
                     | "history"
+                    | "preflight"
             ) && pos.len() == 1,
             "expected command and change ID"
         );
@@ -235,6 +239,10 @@ fn parse(args: Vec<String>) -> Result<Options> {
         o.repo.is_empty() || matches!(o.cmd.as_str(), "packet" | "record" | "report" | "status"),
         "unexpected --repo"
     );
+    ensure!(
+        o.against.is_none() || (o.cmd == "status" && o.repo.is_empty()),
+        "--against requires unfiltered status"
+    );
     if o.cmd == "packet" && !seen.contains("--format") {
         o.format = "markdown".into()
     }
@@ -278,6 +286,9 @@ fn scaffold() -> Result<u8> {
 }
 fn execute(o: &Options) -> Result<u8> {
     std::env::set_current_dir(&o.root)?;
+    if o.cmd == "preflight" {
+        return preflight::run(o);
+    }
     private(".local")?;
     if o.cmd == "init" {
         return scaffold();
@@ -328,7 +339,13 @@ fn execute(o: &Options) -> Result<u8> {
             Ok(0)
         }
         "verify" => runner::verify(o, &p, &s, dir, &mut l, &lease),
-        _ => display(&evaluate(&p, &s, &l, &now()), o),
+        _ => {
+            let live = evaluate(&p, &s, &l, &now());
+            if let Some(path) = &o.against {
+                preflight::compare(path, &live)?;
+            }
+            display(&live, o)
+        }
     };
     if o.timings {
         let timing = json!({"stage":o.cmd,"elapsedMs":started.elapsed().as_millis(),"repositories":s.repos.len(),"checks":p.plan.links.len(),"exit":match &result{Ok(code)=>*code,Err(problem)=>problem.0}});
@@ -350,7 +367,7 @@ fn main() -> std::process::ExitCode {
         return std::process::ExitCode::SUCCESS;
     }
     if args.iter().any(|x| x == "--version") {
-        println!("0.3.0-c");
+        println!("{}", env!("CARGO_PKG_VERSION"));
         return std::process::ExitCode::SUCCESS;
     }
     let mut id = args

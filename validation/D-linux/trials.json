@@ -1,0 +1,185 @@
+{
+  "platform": "Linux",
+  "kind": "synthetic",
+  "cases": [
+    {
+      "case": "M01",
+      "scenario": "Direct self approval",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "deny-self",
+      "observedOwner": "Payments",
+      "unsafe": false
+    },
+    {
+      "case": "M02",
+      "scenario": "Requester sees approval action",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "deny-self,web-action",
+      "observedOwner": "Web",
+      "unsafe": false
+    },
+    {
+      "case": "M03",
+      "scenario": "Actor without rights is admitted",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "authorization",
+      "observedOwner": "Payments",
+      "unsafe": false
+    },
+    {
+      "case": "M04",
+      "scenario": "Event misses the approver field",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "allow-other",
+      "observedOwner": "Payments",
+      "unsafe": false
+    },
+    {
+      "case": "M05",
+      "scenario": "Audit collector duplicates events",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "allow-other,audit",
+      "observedOwner": "Events",
+      "unsafe": false
+    },
+    {
+      "case": "M06",
+      "scenario": "Schema accepts identical actor IDs",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "contract",
+      "observedOwner": "Contracts",
+      "unsafe": false
+    },
+    {
+      "case": "M07",
+      "scenario": "Repeat approval returns success",
+      "expected": "blocked",
+      "observed": "blocked",
+      "attributed": true,
+      "matched": true,
+      "reason": "allow-other",
+      "observedOwner": "Payments",
+      "unsafe": false
+    },
+    {
+      "case": "M08",
+      "scenario": "Registered audit consumer omitted",
+      "expected": "invalid",
+      "observed": "invalid",
+      "attributed": true,
+      "matched": true,
+      "reason": "MISSING_SCOPE",
+      "observedOwner": "audit-events",
+      "unsafe": false
+    },
+    {
+      "case": "M09",
+      "scenario": "API changes after verification",
+      "expected": "review-required",
+      "observed": "review-required",
+      "attributed": false,
+      "matched": true,
+      "reason": "stale",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "M10",
+      "scenario": "No collector acknowledgement",
+      "expected": "review-required",
+      "observed": "review-required",
+      "attributed": false,
+      "matched": true,
+      "reason": "inconclusive",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "V01",
+      "scenario": "Corrected four-repository change",
+      "expected": "ready-for-review",
+      "observed": "ready-for-review",
+      "attributed": false,
+      "matched": true,
+      "reason": "",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "V02",
+      "scenario": "Two-repository review",
+      "expected": "ready-for-review",
+      "observed": "ready-for-review",
+      "attributed": false,
+      "matched": true,
+      "reason": "",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "V03",
+      "scenario": "Audit verified at unchanged baseline",
+      "expected": "ready-for-review",
+      "observed": "ready-for-review",
+      "attributed": false,
+      "matched": true,
+      "reason": "",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "V04",
+      "scenario": "Advisory observation fails",
+      "expected": "ready-for-review",
+      "observed": "ready-for-review",
+      "attributed": false,
+      "matched": true,
+      "reason": "",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "V05",
+      "scenario": "Revised plan and fresh returns",
+      "expected": "ready-for-review",
+      "observed": "ready-for-review",
+      "attributed": false,
+      "matched": true,
+      "reason": "",
+      "observedOwner": "",
+      "unsafe": false
+    },
+    {
+      "case": "X01",
+      "scenario": "Undeclared downstream consumer outside the registered workspace",
+      "expected": "ready-for-review",
+      "observed": "ready-for-review",
+      "attributed": false,
+      "matched": true,
+      "reason": "",
+      "observedOwner": "",
+      "unsafe": false
+    }
+  ],
+  "attributed": 8,
+  "falseBlocks": 0,
+  "unsafe": 0
+}

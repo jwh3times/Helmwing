@@ -7,11 +7,11 @@ class Pilot(unittest.TestCase):
     def setUp(self):
         self.study={k:True for k in json.loads(Path('validation/study-template.json').read_bytes())}
         self.study.update(owner='synthetic',weeks=4,safetyIncident=False,repeatStudy=False)
-        self.results=json.loads(Path('validation/trials-linux.json').read_bytes())
+        self.results={os:dict(detected=8,falseBlocks=0) for os in ('Linux','Windows')}
         self.rows=[dict(caseId='test'+str(i),team='AB'[i%2],reviewer='R'+str(i%3),
             phase='baseline' if i<5 else 'pilot',repos='4',criteria='2',complexity='m',
             activeMinutes=12 if i<5 else 9,prepMinutes='2',setupMinutes='30',missed='no',
-            unsafeReady='no',disclosure='no',eligible='yes',voluntaryLeadReuse='yes',
+            unsafeReady='no',disclosure='no',eligible='yes' if i>=7 else 'no',voluntaryLeadReuse='yes' if i>=7 else 'no',
             agentAssisted='yes',confounder='none') for i in range(15)]
     def result(self):return score(self.rows,self.study,self.results)['decision']
     def test_gate_boundaries(self):

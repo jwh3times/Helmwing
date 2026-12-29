@@ -2,7 +2,9 @@
 
 **Many paths. One outcome.**
 
-Version 0.1 · Proposal for review · December 28, 2026
+Version 0.2 · Local pilot addendum · December 29, 2026
+
+[The original PDF](Helmwing-PRD.pdf) preserves the 0.1 proposal. This revision adds [Increment D](INCREMENT-D.md) within M0. The pilot thresholds and M1 entry criteria are unchanged.
 
 Product owner for review — Jerry Holland  
 Audience — Engineering, product, design and platform leads
@@ -30,7 +32,7 @@ Helmwing makes the **cross-repository change** the unit of planning and review. 
 
 ### What the team would approve now
 
-Approve M0 discovery and implementation in three increments. The later releases establish direction and dependency order. They carry no delivery dates or staffing commitments. The brand is settled. The interface, scope, thresholds and integration sequence in this document are proposed product choices.
+Approve M0 discovery and implementation in four increments. The later releases establish direction and dependency order. They carry no delivery dates or staffing commitments. The brand is settled. The interface, scope, thresholds and integration sequence in this document are proposed product choices.
 
 **Reading guide** — Sections 02–04 cover customers and scope. Sections 05–11 define the working product. Sections 12–13 specify the build and pilot. Sections 14–18 define later releases. Section 19 records risks and decisions.
 
@@ -270,13 +272,14 @@ Distribute a versioned CLI and fixture with installation and removal instruction
 
 ## 12. MVP build sequence and acceptance
 
-Deliver three working increments. Each has a user-visible result and an independent stop condition. The companion backlog contains dependencies and test links.
+Deliver four working increments. Each has a user-visible result and an independent stop condition. The companion backlog contains dependencies and test links.
 
 | Increment | Deliverable | Exit demonstration |
 |---|---|---|
 | A · Prove the mismatch | Two local repositories, one spec, a supplied integration check, basic status and offline report | Existing tests pass. The known mismatch blocks review. The corrected candidate passes. A revision change invalidates the result. |
 | B · Coordinate the work | Four repositories, dependency plan, change history, packets and return records | Two contributors using different tools work from the same rule. A correction makes an old packet unusable. |
 | C · Pilot safely | Recovery, machine-readable output, export review, supported OS tests, installation and pilot runbook | A second team repeats the workflow unaided and can resume an interrupted run. |
+| D · Validate pilot inputs | Read-only workspace preflight, current report comparison and validation of native qualification records | A draft passes setup without earning review credit. Changed reports fail comparison. A missing host or missing study evidence keeps M1 on hold. |
 
 ### Mandatory acceptance suite
 

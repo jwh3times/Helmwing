@@ -68,9 +68,11 @@ def trial(root,item):
     actual='invalid'
     attributed=False
     reason=''
+    observed_owner=''
     if confirmed.returncode:
         error=json.loads(confirmed.stderr)
         reason=error['code']
+        observed_owner=error.get('alias') or ''
         attributed=confirmed.returncode==3 and reason==check and error.get('alias')==owner
     else:
         s.complete()
@@ -94,11 +96,12 @@ def trial(root,item):
             if verified.returncode!=4 or json.loads(verified.stderr)['code']!='COLLECTOR_TIMEOUT':raise RuntimeError('missing collector timeout')
             reason='inconclusive'
         elif check:
-            attributed=any(r['status']=='failed' and r['check']==check and r['owner']==owner for r in rows)
+            observed_owner=next((r['owner'] for r in rows if r['status']=='failed' and r['check']==check),'')
+            attributed=observed_owner==owner
             reason=','.join(r['check'] for r in rows if r['status']=='failed')
         if key=='X01' and len(m['commits'])!=4:raise RuntimeError('unexpected extra checkout')
     return dict(case=key,scenario=label,expected=expected,observed=actual,attributed=attributed,
-                matched=actual==expected,reason=reason,unsafe=key.startswith('M') and actual=='ready-for-review')
+                matched=actual==expected,reason=reason,observedOwner=observed_owner,unsafe=key.startswith('M') and actual=='ready-for-review')
 
 def main():
     parser=argparse.ArgumentParser()

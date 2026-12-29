@@ -158,6 +158,12 @@ pub fn recovery(code: &str) -> &'static str {
         "INPUT_CHANGED" | "DIRTY_INPUT" | "CANDIDATE" => {
             "Inspect Git status. Commit or restore the expected inputs, refresh the handoff and retry."
         }
+        "INVALID_EVIDENCE" => {
+            "Select a full v1 JSON report from report --json. Check the file and its timestamp."
+        }
+        "EVIDENCE_MISMATCH" => {
+            "Run status and inspect the live results. Reverify affected work before sharing a fresh unfiltered report."
+        }
         "PLAN_CYCLE" => "Break the displayed prerequisite cycle and increment the plan revision.",
         "COVERAGE_GAP" => {
             "Link mandatory automated evidence to every assigned criterion and include an integration check."

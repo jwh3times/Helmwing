@@ -2,7 +2,11 @@
 
 A ready decision means the declared mandatory checks passed on the currently reviewed inputs. It says nothing about missing requirements, untested code, approval, merge or deployment. Use one evaluator for CLI, report and future hosted calls.
 
-An observed dirty tree advances the affected check epoch. An interrupted writer leaves Running in the private ledger and the next read presents it as inconclusive. Observations can update invalidation metadata on reads. B records human observations separately. Every change task needs a current question-free return. Reissuing a packet revokes its return and dependent handoffs. A check definition changing between human and automated, or changing its input aliases, requires reconfirmation.
+A dirty tree observed by status or verification advances the affected check epoch. An interrupted writer leaves Running in the private ledger and the next read presents it as inconclusive. Observations can update invalidation metadata on reads. B records human observations separately. Every change task needs a current question-free return. Reissuing a packet revokes its return and dependent handoffs. A check definition changing between human and automated, or changing its input aliases, requires reconfirmation.
+
+## Comparing a saved report
+
+D decodes a full v1 report with both the embedded schema and typed records. Duplicate fields, unknown versions and invalid UTC timestamps are rejected. Times more than five minutes ahead of the local clock are invalid. The evaluator refreshes the current inputs under the normal change lock. Every field except generation time must agree, including ordered result rows, blockers, candidates, output text and the snapshot identifier. Matching an incomplete or blocked report preserves that outcome. No saved file creates credit. The check does not authenticate the author or prove when the report was written.
 
 ## Input identity
 

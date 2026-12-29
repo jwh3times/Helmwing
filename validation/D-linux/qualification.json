@@ -1,0 +1,28 @@
+{
+  "os": "Linux",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "git": "git version 2.56.1",
+  "cli": "0.4.0-d",
+  "sha256": "3210e7100a1ece961126cb4bd0013bcdd445598344614d8395b2db704b69a809",
+  "checks": {
+    "tests": 0,
+    "demo": 0,
+    "seeded cases": 0,
+    "scale": 0
+  },
+  "manual": [
+    "Verify host isolation",
+    "Review scale on representative hardware",
+    "Confirm independent keyboard and zoom review",
+    "Rehearse unaided handoff and removal"
+  ],
+  "statusP95ms": 143.34,
+  "reportP95ms": 260.646,
+  "version": 1,
+  "sourceSha256": "848cc5ec3feb73dfe033bf63e83dc4a16ec8855e1b7ed669903eba520ebfe6f3",
+  "artifacts": {
+    "trials.json": "cc0cb0f61445b9503692efc9d621b3fb430a4132247a2ff8b4b59022bd4effc3",
+    "timing.csv": "5fc8183151623300c603c4f2d3e4c0f94ed02b149e3b38e8b4b9cbb96dce9b1b"
+  }
+}

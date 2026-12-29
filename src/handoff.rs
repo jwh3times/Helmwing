@@ -3,7 +3,7 @@ use crate::*;
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 macro_rules! message {
  ($name:ident { $($field:ident : $ty:ty),* }) => {
- #[derive(Serialize, Deserialize,Clone,PartialEq)]
+ #[derive(Serialize, Deserialize,Clone,PartialEq,Debug)]
  #[serde(rename_all="camelCase",deny_unknown_fields)]
  pub struct $name { $(pub $field:$ty),* }
  };
@@ -123,7 +123,7 @@ pub fn progress(p: &Project, s: &Snapshot, l: &Ledger) -> Map<Progress> {
     }
     rows
 }
-fn time_ok(stamp: &str) -> Result<()> {
+pub fn time_ok(stamp: &str) -> Result<()> {
     let at = OffsetDateTime::parse(stamp, &Rfc3339)
         .map_err(|_| invalid("INVALID_TIME use UTC RFC3339"))?;
     ensure!(

@@ -165,6 +165,7 @@ class CLI(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue((s.root/'started').exists())
                 self.reject('plan','--confirm',reason='LOCK_BUSY',rc=4)
+                self.reject('preflight',reason='LOCK_BUSY',rc=4)
                 p.send_signal(sig)
                 p.wait(timeout=6)
             time.sleep(.2)

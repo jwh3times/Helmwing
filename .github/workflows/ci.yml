@@ -29,15 +29,17 @@ jobs:
       - run: python -B tools/policy.py
       - run: cargo test --frozen
       - run: python -B tools/build.py
-      - run: python -B -m unittest discover -s tests -v
-      - run: python -B demo.py
-      - run: python -B tools/trials.py trials.json
-      - run: python -B tools/scale.py performance.csv
-      - name: Record qualification data
+      - name: Run tests, demo, trial cases and timing checks on the native host
+        run: python -B tools/qualify.py "${{ runner.temp }}/helmwing-native"
+      - name: Verify that a single host and blank study cannot authorize expansion
         shell: bash
         run: |
-          cat trials.json
-          cat performance.csv
+          bundle="$RUNNER_TEMP/helmwing-native"
+          cat "$bundle/qualification.json" "$bundle/trials.json" "$bundle/timing.csv"
+          rc=0
+          python -B tools/pilot.py validation/pilot-template.csv validation/study-template.json "$bundle" > "$RUNNER_TEMP/decision.json" || rc=$?
+          test "$rc" -eq 2
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["decision"] == "hold"' "$RUNNER_TEMP/decision.json"
       - run: python -m pip install -r tools/requirements.txt
       - run: python -B tools/validate.py
   dependencies:

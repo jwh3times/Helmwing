@@ -20,7 +20,7 @@ Require zero unsafe ready results, at least eight detected and attributed mismat
 
 ## Predeclared automated controls
 
-Run the controls on disposable checkouts with `python -B tools/trials.py ../trial-run.json`. The program refuses to overwrite an existing output. The reference Linux evidence is in [trials-linux.json](trials-linux.json). Cases are declared before execution in the trial script. A failure earns credit only if the predicted check and its owner both match, or if scope validation identifies the correct omitted consumer.
+For a diagnostic run, exercise the controls on disposable checkouts with `python -B tools/trials.py ../trial-run.json`. The program refuses to overwrite an existing output. The D results are in [the Linux qualification directory](D-linux/trials.json). Standalone trials alone cannot satisfy qualification. Cases are declared before execution in the trial script. A failure earns credit only if the predicted check and its owner both match, or if scope validation identifies the correct omitted consumer.
 
 | Cases | Expected evidence |
 |---|---|
@@ -33,14 +33,47 @@ Run the controls on disposable checkouts with `python -B tools/trials.py ../tria
 
 ## Recording and evaluating a real study
 
-Work from copies of [pilot-template.csv](pilot-template.csv) and [study-template.json](study-template.json) outside the release tree. Give each case a unique caseId. Use short pseudonyms with letters, numbers, hyphens and underscores for team, reviewer, complexity and confounder. Use none when no confounder is known. Use baseline or pilot for phase. Enter repo and criterion counts as integers, active and prep minutes as numbers, and setup minutes once per new installation. Leave setup blank on repeated runs. Use yes or no for the remaining flags.
+Work from copies of [pilot-template.csv](pilot-template.csv) and [study-template.json](study-template.json) outside the release tree. Keep the exact template headers and use chronological order with all baseline rows first. Give each case a unique caseId. Use short pseudonyms with letters, numbers, hyphens and underscores for team, reviewer, complexity and confounder. Use none when no confounder is known. Use baseline or pilot for phase. Enter repo and criterion counts as integers, active and prep minutes as numbers, and setup minutes once per new installation. Leave setup blank on repeated runs. Use yes or no for the remaining flags.
 
-The missed flag means an independent adjudicator identified a missed issue. Mark unsafeReady for any known violated mandatory check or stale input that received credit. Report disclosure immediately, even if the row cannot yet be completed. Eligible means a subsequent voluntary opportunity existed. Mark voluntaryLeadReuse only when a lead chose Helmwing for such an opportunity. Record real agent involvement with agentAssisted. Do not enter credentials, prompt content, names, private paths or source.
+The missed flag means an independent adjudicator identified a missed issue. Mark unsafeReady for any known violated mandatory check or stale input that received credit. Report disclosure immediately, even if the row cannot yet be completed. Eligible means a subsequent voluntary opportunity existed after that team used Helmwing in the pilot. Enter no for baselines and the first pilot row per team. Mark voluntaryLeadReuse only when a lead chose Helmwing for such an opportunity. Record real agent involvement with agentAssisted. Do not enter credentials, prompt content, names, private paths or source.
 
 In the study JSON, replace the owner code, record elapsed weeks and confirm only evidence-backed milestones. Use safetyIncident to halt enrollment immediately. Confirm the reviewer, platform, handoff and benefit fields only after inspecting the supporting worksheets. The scorer checks that team, scope size, criteria count and complexity strata match in both groups. Inspect case mix, raw times and confounders independently.
 
+## Qualifying a host
+
+Use a clean checkout at the same revision on each native x64 host. Start from the release root, with the pinned build tools installed. Keep the output outside the checkout. On Windows substitute `py -3` for `python3` and use a distinct directory such as `../host-windows`.
+
 ~~~sh
-python -B tools/pilot.py ../cases.csv ../study.json ../trial-run.json
+python3 -B tools/build.py
+python3 -B tools/qualify.py ../host-linux
 ~~~
 
-Exit 0 recommends advance for human review. Exit 1 means pause on a safety signal. Exit 2 covers incomplete data, a recommendation to revise or a stop-or-narrow outcome. Exit 3 indicates invalid data. Run separately with each platform's trial record and use the more conservative result. Keep the two native records and a signed-off review note with the decision owner, unresolved confounders and next action. A tool recommendation cannot approve the rollout.
+Run the [unaided handoff](HANDOFF.md) separately. Retain its worksheets privately. Check host isolation, performance on representative hardware, keyboard and zoom behavior, permissions and removal. A successful automated run cannot set any manual study flag.
+
+The harness writes three files. Copy the complete directory without rewriting line endings. Review all three before transferring them between authorized machines.
+
+| File | Checks performed by the scorer |
+|---|---|
+| `qualification.json` | v1, current CLI version, distinct native executable digests, x64 host, matching source fingerprint, successful tests, demo, controls and scale runs |
+| `trials.json` | Recorded digest, host, exact 16 predeclared cases, expected outcomes, match flags, check and owner attribution, gap reasons and recomputed totals |
+| `timing.csv` | Recorded digest, exact columns, one first sample and 30 unique positive finite warm samples per operation, p95 at rank 29, agreement with recorded summaries and strict budgets of 3 s for status and 5 s for report |
+
+Both native runs must complete the existing regression suite. The scorer uses the lower detection count and higher false-block count across accepted runs. A failed regression run cannot be used to qualify a host. The source fingerprint covers the Rust sources, dependency inventory, schemas, fixtures, examples, demo, tests and tooling. Use the same source checkout when scoring. Review the recorded binary digest against the executable on each host. Hashes can reveal accidental edits and mixed runs. They cannot establish operator identity, host authenticity or the truth of manually entered data.
+
+## Making the decision
+
+Run these from the project root. The first command reproduces the current hold using blank templates and the included Linux run. For an actual decision, supply both new host directories with the private study files.
+
+~~~sh
+python3 -B tools/pilot.py validation/pilot-template.csv validation/study-template.json validation/D-linux
+python3 -B tools/pilot.py ../cases.csv ../study.json ../host-linux ../host-windows
+~~~
+
+| Exit | Action |
+|---|---|
+| 0 | Review the advance recommendation with the decision owner. No rollout occurs automatically. |
+| 1 | Pause immediately. A declared incident, a worksheet disclosure or a known unsafe ready result takes precedence over missing evidence from another host. |
+| 2 | Inspect the missing or failed gates. Hold for absent evidence, revise when a threshold is missed, or stop or narrow under the reuse and repeat-study rules. |
+| 3 | Correct invalid records. Replace partial or mixed qualification directories by rerunning the entire exercise in a fresh location. |
+
+Supply zero or one directory to see remaining gaps. Two copies of one host cannot satisfy the pair. A legacy standalone trials file cannot qualify a platform. Preserve reviewed results with the decision owner, unresolved confounders and next action. Never place private worksheets, identities, check output or source material in a public commit.

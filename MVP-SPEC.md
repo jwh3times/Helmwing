@@ -1,8 +1,8 @@
 # M0 implementation specification
 
-Rust is selected under [ADR 0013](ADR/0013-Rust.md). See [Increment C](INCREMENT-C.md) for delivered behavior and open validation gates.
+Rust is selected under [ADR 0013](ADR/0013-Rust.md). See [Increment D](INCREMENT-D.md) for delivered behavior and open validation gates.
 
-The release serves one local operator coordinating 2–8 Git repositories. Support Windows x64 and Linux x64. No hosted identity, model call, automatic repository discovery, background daemon or implicit publication. The tables describe the complete M0 target. The current Rust CLI implements init, plan, packet, record, verify, status, report, history and cleanup. See [operator commands](OPERATIONS.md) for one-run consent and the executable fixture. Current qualification results and open gates are in [validation](validation/RESULTS.md).
+The release serves one local operator coordinating 2–8 Git repositories. Support Windows x64 and Linux x64. No hosted identity, model call, automatic repository discovery, background daemon or implicit publication. The tables describe the complete M0 target. The current Rust CLI implements init, preflight, plan, packet, record, verify, status, report, history and cleanup. See [operator commands](OPERATIONS.md) for one-run consent and the executable fixture. Current qualification results and open gates are in [validation](validation/RESULTS.md).
 
 ## Implement in dependency order
 
@@ -11,6 +11,9 @@ The release serves one local operator coordinating 2–8 Git repositories. Suppo
 | A | A01–A06 | CLI demonstrates a contradiction despite passing local checks, then shows the correction. | Independent reviewer identifies the failing rule and owner in two minutes. |
 | B | B01–B06 | Four repositories, handoffs, changed intent and evidence across tools. | Two contributors complete HW-042. A superseded return is rejected. |
 | C | C01–C05 | Recovery, noninteractive operation, OS qualification and a real pilot. | Acceptance suite passes and section 13 of the PRD governs further work. |
+| D | D01–D03 | Local setup inspection, evidence comparison and two-platform pilot validation. | Rehearse the full [D walkthrough](INCREMENT-D.md) and show that missing field or platform evidence prevents expansion. |
+
+D supplies tooling for C04 and C05. Independent acceptance is still required.
 
 ## Operator journey
 
@@ -18,6 +21,7 @@ From a separate coordination root, initialize and edit workspace.json, local bin
 
 ~~~sh
 helmwing init
+helmwing preflight HW-042 --json
 helmwing plan HW-042.md
 helmwing plan HW-042 --confirm
 helmwing packet HW-042 --repo shared-contracts
@@ -39,11 +43,12 @@ Repeat handoff and record for all change tasks in prerequisite order. If a repos
 | Command | Must do | Never do |
 |---|---|---|
 | init | Create missing scaffolding and ignored private directories, show existing work, validate aliases on repeat. | Replace authored files, initialize participating Git roots or modify global settings. |
+| preflight | Inspect configuration, private state, local tools and Git inputs. Show actionable findings. | Run configured commands, confirm work or award readiness. |
 | plan | Present scope, task layers, evidence gaps, decisions and a diff against last confirmation. With --confirm validate and persist actor, revision and input fingerprints. | Execute checks, auto-accept suggestions or trust commands. |
 | packet | Emit the active task as JSON or Markdown. Default Markdown. Require current prerequisites. | Read arbitrary agent memory or transmit the packet. |
 | record | Attach a return or --observation FILE to the current plan. Reject dirty, missing, contradictory or stale identities. | Treat completion prose as a test result. |
 | verify | Default to all automated checks. --check selects one. --retry selects missing, stale and inconclusive checks. --dry-run lists inputs and trust gaps without starting attempts. | Give a subset a separate overall pass. A known failure requires an explicit rerun. |
-| status | Recalculate against current heads without rewriting prior records. Persist detected invalidation and interruption events. Include unresolved scope and questions. | Reuse a cached positive decision blindly. |
+| status | Recalculate against current heads without rewriting prior records. Persist detected invalidation and interruption events. Include unresolved scope and questions. With --against compare the complete export with the current projection. | Reuse a cached positive decision blindly. |
 | report | Preview a safe projection and export HTML or JSON on request, including blocked reports. | Publish to a service, run checks or overwrite an existing export without consent. |
 | history | Present check sequence and outcomes including retries. | Award readiness from historical success. |
 | cleanup | List removable private outputs with size and location. Require confirmation and lock. | Delete source, specs, bindings or unrelated files. |
@@ -56,7 +61,7 @@ Repeat handoff and record for all change tasks in prerequisite order. If a repos
 |---|---|
 | 0 | Successful operation. For status or verify only, ready for review. A successful preview may return zero even when its displayed decision is blocked. |
 | 1 | A current mandatory check failed. |
-| 2 | Missing, stale or inconclusive evidence, open question or current running attempt. |
+| 2 | Preflight findings or missing, stale or inconclusive evidence, open question or current running attempt. |
 | 3 | Invalid input, missing trust, unconfirmed plan, unsupported format or stale return. |
 | 4 | Runtime, lock, launch, cancellation, timeout or storage error in this invocation. |
 

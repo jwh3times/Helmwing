@@ -406,3 +406,17 @@ fn depth(
     memo.insert(id.into(), d);
     Ok(d)
 }
+
+// Decode the full projection, including nested records, to reject duplicate keys.
+model!(Dependency { task: String, requires: Vec<String> });
+model!(ReportRow {
+    check: String, criteria: Vec<String>, expected: String, inputs: Vec<String>,
+    next_action: String, observed: String, owner: String, required: bool, sequence: usize,
+    source: String, status: String
+});
+model!(SavedReport {
+    version: u8, workspace_id: String, change_id: String, spec_revision: u64,
+    plan_revision: u64, time: String, decision: String, snapshot_id: String,
+    criteria: Vec<Criterion>, dependencies: Vec<Dependency>, commits: Vec<handoff::Input>,
+    results: Vec<ReportRow>, blockers: Vec<String>, freshness_notice: String
+});

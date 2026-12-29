@@ -1,3 +1,23 @@
+# Increment D validation · December 29, 2026
+
+**Hold M1.** The [decision record](decision.json) uses the blank field templates and one [Linux automation run](D-linux/qualification.json). It records zero enrolled teams, zero baselines and zero real pilot changes. Independent handoff, native Windows evidence from the pilot environment, operator reviews and PRD §13 outcomes remain outstanding.
+
+The local host ran Debian 13 x64, AMD EPYC 9V74 with nine visible CPUs, Git 2.56.1, Python 3.12.16 and Rust 1.101.0. The staged CLI identified itself as 0.4.0-d. Timings apply to this container. The Windows x64 GNU cross-build completed. It was not executed in this Linux run.
+
+| Exercise | Observed result |
+|---|---|
+| Offline build and dependency checks | Frozen build, format check, policy inventory and six Rust unit tests passed. External crate versions are unchanged. |
+| Native regression suite | All 46 Python tests passed. The CLI cases include competing writers, a corrupt ledger, draft inspection, stale reports, duplicate JSON keys and consent preservation. Study tests use synthetic records. |
+| Four-repository demo | Clean draft preflight, matching blocked report, rejection after an API change and a matching final report after retry. |
+| [Seeded controls](D-linux/trials.json) | Eight of ten attributed, zero unsafe ready outcomes, zero of five valid controls blocked. Stale and inconclusive evidence received no detection credit. X01 still demonstrates the risk of an unregistered consumer. |
+| [Performance](D-linux/timing.csv) | Warm p95 of 143.340 ms for status and 260.646 ms for HTML report. Each operation used 30 warm samples after one cold sample on eight repositories, 20 criteria and 40 checks. |
+| [Offline report layout](D-linux/layout.txt) | 35 checks passed in Chromium 151.0.7922.34 across seven reports and five viewport and zoom settings. Human keyboard and zoom observations remain open. |
+| Contracts and docs | Eight schemas, five negative controls, seven paired report samples, eight packets, history, draft preflight, local links and 20 backlog items passed validation. |
+
+The initial optional layout step could not launch the system Chromium wrapper because its browser executable was missing. The full native qualification ran again in a fresh directory. The layout test ran separately with Chrome Headless Shell. The older C measurements below belong to the previous build.
+
+---
+
 # Increment C validation · December 29, 2026
 
 Local Linux x64 on Debian with Rust 1.101.0, Git 2.56.1 and Python 3.12.16. The supplied Windows GNU target is cross-compiled. Neither a Windows run nor a hosted CI run is included in these results.

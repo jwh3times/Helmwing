@@ -1,0 +1,36 @@
+{
+  "automatedChecks": 6,
+  "changeId": "HW-042",
+  "confirmed": false,
+  "criteria": 2,
+  "findings": [],
+  "nextAction": "Review the plan before confirming it.",
+  "repositories": [
+    {
+      "alias": "accounting-web",
+      "atBase": true,
+      "dirty": false,
+      "mode": "change"
+    },
+    {
+      "alias": "audit-events",
+      "atBase": true,
+      "dirty": false,
+      "mode": "change"
+    },
+    {
+      "alias": "shared-contracts",
+      "atBase": true,
+      "dirty": false,
+      "mode": "change"
+    },
+    {
+      "alias": "transfers-api",
+      "atBase": true,
+      "dirty": false,
+      "mode": "change"
+    }
+  ],
+  "setupOk": true,
+  "version": 1
+}

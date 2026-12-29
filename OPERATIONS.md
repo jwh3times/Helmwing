@@ -1,15 +1,16 @@
-# Operator guide · 0.3.0-c
+# Operator guide · 0.4.0-d
 
 Use a disposable or trusted local workspace. The operator decides which commands can run and where a packet may be shared. Roots, actor labels, input arguments, free text and history can be sensitive. Store the coordination directory on a local filesystem with access limited to its owner.
 
 ## Build a review by hand
 
-Use the extracted root as the current directory. These PowerShell commands create the failing synthetic workspace and inspect the first handoff. The path called lab must be unused.
+Build with the [README instructions](README.md) first. Use the project root as the current directory. These PowerShell commands create the failing synthetic workspace and inspect the first handoff. The path called lab must be unused.
 
 ~~~powershell
 $hw = (Resolve-Path .\bin\windows-amd64\helmwing.exe).Path
 py -3 -B fixture/setup.py lab
 Set-Location lab/control
+& $hw preflight HW-042 --json
 & $hw plan HW-042
 & $hw plan HW-042 --confirm
 & $hw packet HW-042 --repo shared-contracts --format json --out ../contracts.json
@@ -39,6 +40,7 @@ Inspect each executable, argument, working directory, harness, environment and i
 & $hw status HW-042 --repo transfers-api
 & $hw report HW-042 --out ../before.html
 & $hw report HW-042 --format json --out ../before.json
+& $hw status HW-042 --against ../before.json --json
 ~~~
 
 Replace the quoted digest placeholder before executing. The seeded failure gives exit 1. The optional UX observation is absent in this manual path. To fix the fixture, change only its synthetic API checkout.
@@ -51,9 +53,27 @@ git -C ../transfers-api checkout --detach fixed
 & $hw verify HW-042 --retry --dry-run
 & $hw verify HW-042 --retry --trust "NEW_REVIEWED_DIGEST"
 & $hw report HW-042 --out ../after.html
+& $hw report HW-042 --json --out ../after.json
+& $hw status HW-042 --against ../after.json --json
 ~~~
 
 `--retry` selects missing, stale and inconclusive automated checks. To rerun an unchanged failing assertion select `--check deny-self` or use a full run. Preview and run with the same selection. A dry run gives no credit. Report creation returns 0 for a successful export even when the document says blocked. Use status for a gate.
+
+## Preflight and report checks
+
+Run `preflight ID` from the coordination directory after editing bindings and before issuing work. Use `--workspace DIR` from another directory. All relative file arguments resolve there. The CLI validates the specification, plan, revisions, roots, Git bases and tools. When a ledger exists it reads the latest generation under a shared lock. It never recovers interrupted work, starts a configured check, issues a grant or changes a confirmation. Run `status` to record observed changes and handle interruptions.
+
+| Exit | Preflight | Status with a full report |
+|---|---|---|
+| 0 | Setup checks passed. Inspect `confirmed` separately. | Report matches and the change is ready for review. |
+| 1 | Unused | Report matches a blocked change. |
+| 2 | Resolve each entry in `findings` and repeat. | Report matches a change with incomplete evidence. |
+| 3 | Correct invalid configuration, revisions or missing inputs. | Plan required, invalid report or a mismatch. Check the diagnostic code. |
+| 4 | Check the active writer, storage and history. | A runtime or storage operation failed. |
+
+For `PRIVATE_TRACKED`, inspect the index and sharing history before continuing. Adding ignore rules does not untrack existing files. For `PRIVATE_IGNORE`, check that `/.local/` and `/exports/` are excluded. Outside Git, preflight recognizes the simple directory rules produced by init and flags negation rules for review. Within Git, it checks the index and effective directory ignores. Independently check access permissions and previously published history.
+
+Use `status ID --against FILE --json` on a complete UTF-8 JSON report up to 1 MiB. The regular status refresh still runs. A match returns the current projection with a new generation time. `INVALID_EVIDENCE` means the file cannot be used. `EVIDENCE_MISMATCH` means the saved content differs. Run ordinary status, inspect differences and reverify affected checks before exporting again. HTML, repository filters and edited summaries cannot stand in for the full JSON file.
 
 ## Handoff rules
 

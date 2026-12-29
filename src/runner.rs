@@ -223,7 +223,7 @@ fn selection(p: &Project, s: &Snapshot, l: &Ledger, o: &Options) -> Result<(Vec<
     }
     ensure!(o.check.is_none() || !ids.is_empty(), "unknown linked check");
     let token = hash(&(
-        "0.3.0-c",
+        env!("CARGO_PKG_VERSION"),
         keys,
         &commands,
         l.generation,

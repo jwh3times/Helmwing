@@ -112,6 +112,10 @@ def rehearse_recovery(s):
 def demo(path):
     s=Session(path,True)
     print('Created',s.cwd,flush=True)
+    setup=json.loads(s.call('preflight','--json'))
+    if not setup['setupOk'] or setup['confirmed']:raise RuntimeError('Unexpected pilot setup')
+    (path/'preflight.json').write_text(json.dumps(setup,indent=2),encoding='utf8')
+    print('Preflight passed. Plan confirmation and evidence are still required.')
     s.call('plan','--confirm')
     pkt=s.packet('shared-contracts')
     (path/'packet-contracts.json').write_text(json.dumps(pkt,indent=2))
@@ -127,7 +131,9 @@ def demo(path):
     if [r['check'] for r in rows if r['status']!='passed']!=['deny-self']:
         raise RuntimeError('Expected exactly one failed assertion')
     s.save('blocked')
+    s.call('status','--against',str(path/'blocked.json'),'--json',rc=1)
     s.fix()
+    s.call('status','--against',str(path/'blocked.json'),'--json',rc=3)
     print(s.call('status',rc=2),flush=True)
     stale=s.status(2)
     if {r['check'] for r in stale['results'] if r['status']=='stale'}!={'authorization','deny-self','allow-other'}:
@@ -150,6 +156,8 @@ def demo(path):
     s.save('reverified')
     print('Revision 2 rejected the obsolete return and reached ready-for-review after fresh handoffs and checks.')
     rehearse_recovery(s)
+    s.call('status','--against',str(path/'resumed.json'),'--json')
+    print('The earlier export stopped matching after the API change. The final export matches live evidence.')
     print('Open blocked.html, stale.html, ready.html, revised.html, reverified.html, inconclusive.html and resumed.html in',s.root)
 
 if __name__=='__main__':

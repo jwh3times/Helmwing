@@ -16,6 +16,9 @@ pub fn private(path: &str) -> Result<()> {
     {
         return Err(e.into());
     }
+    check_directory(path)
+}
+pub fn check_directory(path: &str) -> Result<()> {
     ensure!(
         fs::symlink_metadata(path)?.file_type().is_dir(),
         "unsafe directory {path}"
@@ -269,11 +272,20 @@ impl Ledger {
                 );
             }
         }
-        let old = self.confirmations.last().cloned().unwrap_or_default();
         ensure!(
             p.plan.open_issues.is_empty(),
             "OPEN_ISSUES resolve questions first"
         );
+        self.check_revisions(p)?;
+        if self.current != s.intent {
+            self.add_confirmation(dir, p, s)?;
+        }
+        Ok(())
+    }
+    pub fn check_revisions(&self, p: &Project) -> Result<()> {
+        let Some(old) = self.confirmations.last() else {
+            return Ok(());
+        };
         ensure!(
             p.plan.revision >= old.revision && p.spec.revision >= old.spec_revision,
             "REVISION rollback forbidden"
@@ -286,37 +298,37 @@ impl Ledger {
             p.plan.revision > old.revision || p.plan_text == old.plan,
             "REVISION increment plan"
         );
-        if self.current != s.intent {
-            #[cfg(unix)]
-            let actor = {
-                let uid = unsafe { libc::geteuid() }.to_string();
-                fs::read_to_string("/etc/passwd")
-                    .unwrap_or_default()
-                    .lines()
-                    .find(|line| line.split(':').nth(2) == Some(uid.as_str()))
-                    .map(|line| line.split(':').next().unwrap().to_owned())
-                    .unwrap_or(uid)
-            };
-            #[cfg(windows)]
-            let actor = std::env::var("USERNAME").unwrap_or_default();
-            ensure!(!actor.trim().is_empty(), "set local operator username");
-            self.confirmations.push(Approval {
-                intent: s.intent.clone(),
-                text: p.text.clone(),
-                plan: p.plan_text.clone(),
-                actor,
-                at: now(),
-                revision: p.plan.revision,
-                spec_revision: p.spec.revision,
-                repos: s.repos.clone(),
-            });
-            self.current = s.intent.clone();
-            for k in s.keys.keys() {
-                *self.epoch.get_mut(k).unwrap() += 1
-            }
-            self.save(dir)?;
-        }
         Ok(())
+    }
+    fn add_confirmation(&mut self, dir: &str, p: &Project, s: &Snapshot) -> Result<()> {
+        #[cfg(unix)]
+        let actor = {
+            let uid = unsafe { libc::geteuid() }.to_string();
+            fs::read_to_string("/etc/passwd")
+                .unwrap_or_default()
+                .lines()
+                .find(|line| line.split(':').nth(2) == Some(uid.as_str()))
+                .map(|line| line.split(':').next().unwrap().to_owned())
+                .unwrap_or(uid)
+        };
+        #[cfg(windows)]
+        let actor = std::env::var("USERNAME").unwrap_or_default();
+        ensure!(!actor.trim().is_empty(), "set local operator username");
+        self.confirmations.push(Approval {
+            intent: s.intent.clone(),
+            text: p.text.clone(),
+            plan: p.plan_text.clone(),
+            actor,
+            at: now(),
+            revision: p.plan.revision,
+            spec_revision: p.spec.revision,
+            repos: s.repos.clone(),
+        });
+        self.current = s.intent.clone();
+        for k in s.keys.keys() {
+            *self.epoch.get_mut(k).unwrap() += 1
+        }
+        self.save(dir)
     }
 }
 

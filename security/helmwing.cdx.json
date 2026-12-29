@@ -554,7 +554,7 @@
         "pkg:cargo/sha2@0.11.3",
         "pkg:cargo/time@0.3.55"
       ],
-      "ref": "pkg:cargo/helmwing@0.3.0-c"
+      "ref": "pkg:cargo/helmwing@0.4.0-d"
     },
     {
       "dependsOn": [
@@ -682,11 +682,11 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pkg:cargo/helmwing@0.3.0-c",
+      "bom-ref": "pkg:cargo/helmwing@0.4.0-d",
       "name": "helmwing",
-      "purl": "pkg:cargo/helmwing@0.3.0-c",
+      "purl": "pkg:cargo/helmwing@0.4.0-d",
       "type": "application",
-      "version": "0.3.0-c"
+      "version": "0.4.0-d"
     }
   },
   "specVersion": "1.6",

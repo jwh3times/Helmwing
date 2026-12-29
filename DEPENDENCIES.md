@@ -45,3 +45,7 @@ For a controlled release, stage both builds using the declared commands, replace
 ## Increment C review
 
 The product version changed to 0.3.0-c. The six direct declarations, all 28 external package versions, vendored sources and allowed licenses are unchanged from B. The lockfile and reviewed hashes now cover the C package. The registry inventory is retained for this unchanged graph. The RustSec snapshot scan, license, source and ban checks were rerun locally. Hosted checks still require repository configuration.
+
+## Increment D review
+
+The application version is 0.4.0-d. Only the Helmwing package version changed in the manifest and lockfile. The six direct declarations, 28 external packages, license notices and vendored source are unchanged. The reviewed file hashes and CycloneDX application record were regenerated with `python3 -B tools/policy.py --refresh` and verified in ordinary check mode. D uses the existing Rust libraries and Python standard library. The trust token uses the package version at compile time. Reauthorize any unattended selections after upgrading.
