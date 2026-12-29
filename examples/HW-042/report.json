@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "changeId": "HW-042",
+  "planRevision": 1,
+  "specRevision": 1,
+  "snapshotId": "S-001",
+  "time": "2026-12-28T14:08:00Z",
+  "decision": "blocked",
+  "commits": [
+    {
+      "alias": "shared-contracts",
+      "base": "1111111111111111111111111111111111111111",
+      "candidate": "5555555555555555555555555555555555555555"
+    },
+    {
+      "alias": "transfers-api",
+      "base": "2222222222222222222222222222222222222222",
+      "candidate": "6666666666666666666666666666666666666666"
+    },
+    {
+      "alias": "accounting-web",
+      "base": "3333333333333333333333333333333333333333",
+      "candidate": "7777777777777777777777777777777777777777"
+    },
+    {
+      "alias": "audit-events",
+      "base": "4444444444444444444444444444444444444444",
+      "candidate": "8888888888888888888888888888888888888888"
+    }
+  ],
+  "results": [
+    {
+      "check": "contract",
+      "sequence": 1,
+      "status": "passed",
+      "required": true,
+      "source": "runner",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "expected": "Two identity fields",
+      "observed": "Two identity fields",
+      "owner": "Contracts",
+      "inputs": [
+        "shared-contracts"
+      ],
+      "nextAction": "Review evidence."
+    },
+    {
+      "check": "authorization",
+      "sequence": 2,
+      "status": "passed",
+      "required": true,
+      "source": "runner",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "expected": "Approver permission required",
+      "observed": "Approver permission required",
+      "owner": "Payments",
+      "inputs": [
+        "transfers-api"
+      ],
+      "nextAction": "Review evidence."
+    },
+    {
+      "check": "web-action",
+      "sequence": 3,
+      "status": "passed",
+      "required": true,
+      "source": "runner",
+      "criteria": [
+        "AC-01"
+      ],
+      "expected": "Action hidden",
+      "observed": "Action hidden",
+      "owner": "Web",
+      "inputs": [
+        "accounting-web"
+      ],
+      "nextAction": "Review evidence."
+    },
+    {
+      "check": "audit",
+      "sequence": 4,
+      "status": "passed",
+      "required": true,
+      "source": "runner",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "expected": "One event for a valid approval",
+      "observed": "One event for a valid approval",
+      "owner": "Events",
+      "inputs": [
+        "audit-events"
+      ],
+      "nextAction": "Review evidence."
+    },
+    {
+      "check": "deny-self",
+      "sequence": 5,
+      "status": "failed",
+      "required": true,
+      "source": "runner",
+      "criteria": [
+        "AC-01"
+      ],
+      "expected": "403, pending and no event",
+      "observed": "200, approved and one event",
+      "owner": "Payments",
+      "inputs": [
+        "shared-contracts",
+        "transfers-api",
+        "accounting-web",
+        "audit-events"
+      ],
+      "nextAction": "Reject matching actor and requester IDs, then rerun."
+    },
+    {
+      "check": "allow-other",
+      "sequence": 6,
+      "status": "passed",
+      "required": true,
+      "source": "runner",
+      "criteria": [
+        "AC-02"
+      ],
+      "expected": "Exactly one independent approval",
+      "observed": "Exactly one independent approval",
+      "owner": "Payments",
+      "inputs": [
+        "shared-contracts",
+        "transfers-api",
+        "accounting-web",
+        "audit-events"
+      ],
+      "nextAction": "Review evidence."
+    },
+    {
+      "check": "ux-review",
+      "sequence": 7,
+      "status": "passed",
+      "required": false,
+      "source": "human",
+      "criteria": [
+        "AC-01"
+      ],
+      "expected": "Action hidden",
+      "observed": "Action hidden",
+      "owner": "Web",
+      "inputs": [
+        "accounting-web"
+      ],
+      "nextAction": "Review evidence."
+    }
+  ],
+  "blockers": [
+    "AC-01 failed deny-self in transfers-api"
+  ],
+  "criteria": [
+    {
+      "id": "AC-01",
+      "text": "Reject self-approval with HTTP 403, pending state and no approval event. Hide the web action."
+    },
+    {
+      "id": "AC-02",
+      "text": "Allow a different authorized actor to approve exactly once, with both IDs in the event."
+    }
+  ],
+  "dependencies": [
+    {
+      "task": "T1",
+      "requires": []
+    },
+    {
+      "task": "T2",
+      "requires": [
+        "T1"
+      ]
+    },
+    {
+      "task": "T3",
+      "requires": [
+        "T1"
+      ]
+    },
+    {
+      "task": "T4",
+      "requires": [
+        "T1"
+      ]
+    }
+  ],
+  "freshnessNotice": "Historical snapshot. Compare current heads with the recorded revisions before relying on this report."
+}

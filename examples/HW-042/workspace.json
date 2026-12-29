@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "repositories": [
+    "shared-contracts",
+    "transfers-api",
+    "accounting-web",
+    "audit-events"
+  ],
+  "checks": [
+    {
+      "id": "contract",
+      "kind": "automated",
+      "inputs": [
+        "shared-contracts"
+      ],
+      "cwd": "shared-contracts",
+      "tool": "fixture",
+      "args": [
+        "contract"
+      ],
+      "timeoutSeconds": 60,
+      "harnessRevision": "approval-harness-v1"
+    },
+    {
+      "id": "authorization",
+      "kind": "automated",
+      "inputs": [
+        "transfers-api"
+      ],
+      "cwd": "transfers-api",
+      "tool": "fixture",
+      "args": [
+        "authorization"
+      ],
+      "timeoutSeconds": 60,
+      "harnessRevision": "approval-harness-v1"
+    },
+    {
+      "id": "web-action",
+      "kind": "automated",
+      "inputs": [
+        "accounting-web"
+      ],
+      "cwd": "accounting-web",
+      "tool": "fixture",
+      "args": [
+        "web-action"
+      ],
+      "timeoutSeconds": 60,
+      "harnessRevision": "approval-harness-v1"
+    },
+    {
+      "id": "audit",
+      "kind": "automated",
+      "inputs": [
+        "audit-events"
+      ],
+      "cwd": "audit-events",
+      "tool": "fixture",
+      "args": [
+        "audit"
+      ],
+      "timeoutSeconds": 60,
+      "harnessRevision": "approval-harness-v1"
+    },
+    {
+      "id": "deny-self",
+      "kind": "automated",
+      "inputs": [
+        "shared-contracts",
+        "transfers-api",
+        "accounting-web",
+        "audit-events"
+      ],
+      "cwd": "shared-contracts",
+      "tool": "fixture",
+      "args": [
+        "deny-self"
+      ],
+      "timeoutSeconds": 60,
+      "harnessRevision": "approval-harness-v1"
+    },
+    {
+      "id": "allow-other",
+      "kind": "automated",
+      "inputs": [
+        "shared-contracts",
+        "transfers-api",
+        "accounting-web",
+        "audit-events"
+      ],
+      "cwd": "shared-contracts",
+      "tool": "fixture",
+      "args": [
+        "allow-other"
+      ],
+      "timeoutSeconds": 60,
+      "harnessRevision": "approval-harness-v1"
+    },
+    {
+      "id": "ux-review",
+      "kind": "human",
+      "inputs": [
+        "accounting-web"
+      ],
+      "prompt": "Can the requester see the approval action?"
+    }
+  ]
+}

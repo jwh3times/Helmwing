@@ -1,0 +1,21 @@
+Helmwing 0.3.0-c  |  Local multi-repository verification
+  helmwing init
+  helmwing plan ID[.md] [--confirm]
+  helmwing packet ID --repo ALIAS [--task ID] [--format markdown|json] [--dry-run | --out NEW-FILE]
+  helmwing record ID --repo ALIAS --head HEAD|FULL_OID [--task ID] [--packet ID]
+                     [--contributor LABEL] [--notes TEXT] [--question TEXT] [--dry-run]
+  helmwing record ID (--from FILE | --observation FILE) [--dry-run]
+  helmwing verify ID [--check NAME | --retry] [--capture-logs]
+                     [--dry-run | --trust TOKEN [--authorize] | --non-interactive]
+  helmwing status ID [--repo ALIAS]
+  helmwing report ID [--repo ALIAS] [--format html|json] [--dry-run | --out NEW-FILE]
+  helmwing history ID
+  helmwing cleanup ID [--include-history] [--dry-run | --apply TOKEN]
+  Common options  --workspace DIR  --json  --non-interactive
+  Optional private --timings for plan, verify, status or report
+Preview a packet with --dry-run. Issuing it supersedes earlier handoffs.
+Checks run as you. Inspect --dry-run before trusting any code. --authorize grants
+one exact unattended run without executing it. Raw logs are sensitive and opt-in.
+Cleanup previews by default. Inspect its scope before --apply. Exports are retained.
+Overall decisions cover all repositories. A ready result grants no merge approval.
+Status and verify exits  0 ready  1 blocked  2 incomplete  3 input/consent  4 operational

@@ -1,0 +1,47 @@
+{
+  "base": "0790e2a27f3bdbfc9447a803aed8b86046ab1553",
+  "changeId": "HW-042",
+  "checks": [
+    "allow-other",
+    "authorization",
+    "deny-self"
+  ],
+  "contracts": [
+    "Transfer v1"
+  ],
+  "criteria": [
+    {
+      "id": "AC-01",
+      "text": "Reject self-approval with HTTP 403, pending state and no approval event. Hide the web action."
+    },
+    {
+      "id": "AC-02",
+      "text": "Allow a different authorized actor to approve exactly once, with both IDs in the event."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "rationale": "The requester must never authorize the same transfer.",
+      "text": "Even a manager\u2019s approval permission does not override separation of duties."
+    }
+  ],
+  "escalation": "Advisory boundary. Work only in transfers-api. Return questions to Payments before expanding scope. This packet supersedes prior packets for this task.",
+  "exclusions": [
+    "Do not redesign sign-in or deploy services."
+  ],
+  "packetId": "P-7-ac508301561babedaa66",
+  "planRevision": 2,
+  "repo": "transfers-api",
+  "specRevision": 2,
+  "taskId": "T2",
+  "upstream": [
+    {
+      "alias": "shared-contracts",
+      "commit": "f314a2f54af80fe241d993832dc855a74db30c77"
+    }
+  ],
+  "version": 1,
+  "work": "Reject self-approval before changing state. Shared intent \u2014 Require an independent approver for every transfer.",
+  "workspaceId": "accounting"
+}

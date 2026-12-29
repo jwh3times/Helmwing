@@ -1,0 +1,42 @@
+{
+  "WEB": {
+    "Check": "web-action",
+    "Status": "passed",
+    "Expected": "Hide Approve for the requester and show it for another authorized actor.",
+    "Observed": "The requester saw no button. The other actor saw Approve."
+  },
+  "ROLE": {
+    "Check": "authorization",
+    "Status": "passed",
+    "Expected": "Reject an actor without approval rights and let a different authorized actor approve.",
+    "Observed": "API returned 403 without permission and 200 with permission. This local check does not exercise self-approval."
+  },
+  "SELF_ALLOWED": {
+    "Check": "deny-self",
+    "Status": "failed",
+    "Observed": "Web action hidden. Direct API returned HTTP 200, approved the transfer and emitted one event.",
+    "Action": "Reject the requester before changing state in transfers-api. Rerun deny-self and dependent checks."
+  },
+  "SELF_DENIED": {
+    "Check": "deny-self",
+    "Status": "passed",
+    "Observed": "Web action hidden. API returned HTTP 403, left the transfer pending and emitted no event."
+  },
+  "ONCE": {
+    "Check": "allow-other",
+    "Status": "passed",
+    "Observed": "Different approver received HTTP 200, then 409 on retry. One event contained both IDs."
+  },
+  "IDS": {
+    "Check": "contract",
+    "Status": "passed",
+    "Expected": "Require both distinct actor IDs.",
+    "Observed": "The contract rejected missing and identical IDs."
+  },
+  "BATCH": {
+    "Check": "audit",
+    "Status": "passed",
+    "Expected": "Distinguish an empty batch from one approval.",
+    "Observed": "The collector acknowledged both batches with the expected event counts."
+  }
+}

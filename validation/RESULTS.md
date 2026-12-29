@@ -1,0 +1,47 @@
+# Increment C validation · December 29, 2026
+
+Local Linux x64 on Debian with Rust 1.101.0, Git 2.56.1 and Python 3.12.16. The supplied Windows GNU target is cross-compiled. Neither a Windows run nor a hosted CI run is included in these results.
+
+| Check | Result |
+|---|---|
+| cargo fmt --check and cargo test --frozen | Formatting clean. Six Rust tests passed including injected failure after syncing a generation and before publication. |
+| Python unittest discovery | 34 passed. Twelve A cases, nine B cases, eight C cases, three pilot scoring tests and two dependency-policy tests. [Test record](tests.txt) |
+| Guided demo with socket and connect denied | Blocked → review required → ready for review → reconfirmation required → review required → ready for review. Obsolete return rejected. Simulated collector timeout followed by a one-check authorized retry and verified diagnostic cleanup. |
+| Product exports | Seven HTML and JSON pairs, eight issued packets, a return and a human observation. JSON Schema validation uses jsonschema 4.26.0. |
+| Chromium offline layout | All seven reports fit 320, 520 and 1024 pixel viewports plus 768 and 1280 with 200% CSS zoom. All 13 links on each page received keyboard focus and Enter reached the final revision anchor. Status words convey outcomes independently of color. [Layout runs](layout-linux.txt). Independent browser zoom and usability review remain open. |
+| Dependency inventory | Six direct declarations. 28 external lockfile packages. All files matched independent Cargo vendoring from the local registry cache. The generated SBOM passed the CycloneDX 1.6 JSON schema validator. |
+| RustSec | cargo-audit 0.23.0 scanned 29 packages including Helmwing against 1,698 advisories. Exit 0 with warnings denied using a downloaded advisory snapshot. |
+| License, bans and sources | cargo-deny 0.22.3 passed these three checks offline. Its online advisory check is configured in CI. |
+| [Registry review](../security/registry-review.tsv) | 28 of 28 locked versions present, matching checksums and no yanks. No direct package crossed the age threshold. This is a point-in-time signal. |
+| Packaging | Linux x64 and Windows x64 binaries, offline source tree, signed checksums and local build declaration. The signing key was generated for this prototype only. |
+
+The RustSec main-branch archive used for the offline scan had SHA-256 `73dcbb2bb6f2451e96ac7b25cf5f41d5378e7d631a5ca5c4789a2d6402b6c183`. The scan used `cargo audit --no-fetch --db PATH_TO_SNAPSHOT --deny warnings`. Future runs should refresh the advisory database. No static scan guarantees ongoing support or absence of vulnerabilities.
+
+## Timing and compatibility
+
+The Linux run used an Intel Xeon Platinum 8573C environment with nine visible CPUs. Treat the figures as evidence for this container. Repeat on a representative developer machine before qualification. [Raw timings](performance-linux.csv) include the first sample followed by 30 warm samples for each operation. The test uses eight local checkouts, 20 criteria and 40 current checks. Each measurement includes process launch and live Git inspection. Initial setup and check execution are excluded. P95 is warm rank 29 of 30.
+
+| Operation | First | Median | p95 | Target |
+|---|---:|---:|---:|---:|
+| status --json | 144.327 ms | 105.140 ms | 165.296 ms | <3,000 ms |
+| report HTML | 123.619 ms | 98.864 ms | 147.207 ms | <5,000 ms |
+
+Both repository fixtures ran on Linux, including paths with spaces and Unicode, detached commits, worktrees, missing roots and duplicate roots. Tests covered cancellation, killed writer, missing publication, changed command, competing access, replay, secret output, hostile markup and changed cleanup inventories. [The seeded matrix](trials-linux.json) attributed eight of ten mismatches, withheld two without attribution and accepted five valid controls. X01 demonstrates the limit of an unregistered consumer.
+
+## Open evidence
+
+There was no native Windows machine in this build session. The Windows CLI is a GNU cross-build. The native CI job and qualification utility are supplied for subsequent execution. CSS zoom emulation and keyboard automation cannot replace an independent reviewer. The two-tool test, unaided team handoff, reviewer timing, representative laptop results and live pilot have no measured data. The [decision record](decision.json) keeps expansion on hold.
+
+For a control run from the package root use Python 3.11+ and Git. Supply an unused destination outside the extracted tree. This runs the packaged CLI, tests, demo, seeded trials and timing harness. Disconnect networking separately for an offline qualification. The utility records the machine, executable hash, stage exits and p95 values. It only automates the synthetic stages.
+
+~~~powershell
+py -3 -B tools/qualify.py ..\helmwing-windows-results
+~~~
+
+~~~sh
+python3 -B tools/qualify.py ../helmwing-linux-results
+~~~
+
+For the optional layout checks install Python Playwright and provide the path to an installed Chromium browser with --chromium. The separate layout script accepts --container for an isolated test container without a browser sandbox. Native users should keep browser sandboxing enabled.
+
+A second invocation of the [qualification utility](../tools/qualify.py) with sockets and connect calls denied ran the 34 tests, demo, trial matrix and scale harness together. Its [summary](qualification-linux.json) and [raw measurements](repeat-linux.csv) show warm p95 of 112.985 ms for status and 114.629 ms for report. These are separate runs. Neither set of timings replaces a native pilot measurement.

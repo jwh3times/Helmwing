@@ -1,0 +1,10 @@
+* -text
+*.md diff
+*.rs diff
+*.py diff
+*.toml diff
+*.json diff
+*.yml diff
+*.lock diff
+*.pdf binary
+*.exe binary

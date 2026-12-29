@@ -1,0 +1,1 @@
+{"version":1,"workspaceId":"demo","environment":"local","roots":[{"alias":"api","path":"../api","base":"refs/heads/main"},{"alias":"web","path":"../web","base":"refs/heads/main"}],"tools":[{"key":"test","executable":"REPLACE_WITH_ABSOLUTE_PATH"}]}

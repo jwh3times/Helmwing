@@ -1,0 +1,49 @@
+{
+  "all/dependencies/regex-lite": {
+    "alternative": "Purpose-built validators",
+    "config": "0.1",
+    "owner": "CLI maintainers",
+    "reason": "Embedded schema patterns and export screening"
+  },
+  "all/dependencies/serde": {
+    "alternative": "Manual mapping with serde_json",
+    "config": {
+      "features": [
+        "derive"
+      ],
+      "version": "1"
+    },
+    "owner": "CLI maintainers",
+    "reason": "Typed contracts and strict decoding"
+  },
+  "all/dependencies/serde_json": {
+    "alternative": "Alternate JSON parser behind contract",
+    "config": "1",
+    "owner": "CLI maintainers",
+    "reason": "Portable JSON and ledger encoding"
+  },
+  "all/dependencies/sha2": {
+    "alternative": "A compatible SHA-256 implementation with migration tests",
+    "config": "0.11",
+    "owner": "CLI maintainers",
+    "reason": "Content fingerprints for evidence, tools and state"
+  },
+  "all/dependencies/time": {
+    "alternative": "Another timestamp adapter",
+    "config": {
+      "features": [
+        "formatting",
+        "parsing"
+      ],
+      "version": "0.3"
+    },
+    "owner": "CLI maintainers",
+    "reason": "UTC timestamps and strict RFC 3339 parsing"
+  },
+  "cfg(unix)/dependencies/libc": {
+    "alternative": "Reviewed platform wrapper",
+    "config": "0.2",
+    "owner": "CLI maintainers",
+    "reason": "Unix UID, signal and process-group operations"
+  }
+}

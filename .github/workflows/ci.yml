@@ -1,0 +1,61 @@
+name: Helmwing gates
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 8 * * 1'
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: rustup show active-toolchain
+      - run: cargo fmt --check
+      - run: python -B tools/policy.py
+      - run: cargo test --frozen
+      - run: python -B tools/build.py
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -B demo.py
+      - run: python -B tools/trials.py trials.json
+      - run: python -B tools/scale.py performance.csv
+      - name: Record qualification data
+        shell: bash
+        run: |
+          cat trials.json
+          cat performance.csv
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -B tools/validate.py
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct reviewed sources independently
+        run: |
+          cargo vendor --locked "$RUNNER_TEMP/fresh"
+          diff -qr vendor "$RUNNER_TEMP/fresh"
+      - name: Install pinned review tools outside the source configuration
+        run: |
+          cd "$RUNNER_TEMP"
+          cargo install --locked cargo-audit --version 0.23.0
+          cargo install --locked cargo-deny --version 0.22.3
+      - run: cargo audit --deny warnings
+      - run: cargo deny --locked check advisories licenses sources bans
+      - run: python3 -B tools/health.py

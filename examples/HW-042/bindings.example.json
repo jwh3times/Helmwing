@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "environment": "local-test-v1",
+  "roots": [
+    {
+      "alias": "shared-contracts",
+      "path": "../shared-contracts",
+      "base": "refs/heads/main"
+    },
+    {
+      "alias": "transfers-api",
+      "path": "../transfers-api",
+      "base": "refs/heads/main"
+    },
+    {
+      "alias": "accounting-web",
+      "path": "../accounting-web",
+      "base": "refs/heads/main"
+    },
+    {
+      "alias": "audit-events",
+      "path": "../audit-events",
+      "base": "refs/heads/main"
+    }
+  ],
+  "tools": [
+    {
+      "key": "fixture",
+      "executable": "/opt/example/approval-harness"
+    }
+  ]
+}

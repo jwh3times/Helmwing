@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "changeId": "HW-042",
+  "specRevision": 1,
+  "revision": 1,
+  "scope": [
+    {
+      "alias": "shared-contracts",
+      "mode": "change",
+      "owner": "Contracts",
+      "reason": "Require requester and approver IDs."
+    },
+    {
+      "alias": "transfers-api",
+      "mode": "change",
+      "owner": "Payments",
+      "reason": "Reject self-approval before changing state."
+    },
+    {
+      "alias": "accounting-web",
+      "mode": "change",
+      "owner": "Web",
+      "reason": "Hide the approval action from the requester."
+    },
+    {
+      "alias": "audit-events",
+      "mode": "change",
+      "owner": "Events",
+      "reason": "Check both IDs and exactly one success event."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "repo": "shared-contracts",
+      "owner": "Contracts",
+      "work": "Require requester and approver IDs.",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "requires": [],
+      "contracts": [
+        "Transfer v1"
+      ]
+    },
+    {
+      "id": "T2",
+      "repo": "transfers-api",
+      "owner": "Payments",
+      "work": "Reject self-approval before changing state.",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "requires": [
+        "T1"
+      ],
+      "contracts": [
+        "Transfer v1"
+      ]
+    },
+    {
+      "id": "T3",
+      "repo": "accounting-web",
+      "owner": "Web",
+      "work": "Hide the approval action from the requester.",
+      "criteria": [
+        "AC-01"
+      ],
+      "requires": [
+        "T1"
+      ],
+      "contracts": [
+        "Transfer v1"
+      ]
+    },
+    {
+      "id": "T4",
+      "repo": "audit-events",
+      "owner": "Events",
+      "work": "Check both IDs and exactly one success event.",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "requires": [
+        "T1"
+      ],
+      "contracts": [
+        "Transfer v1"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "check": "contract",
+      "required": true,
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "check": "authorization",
+      "required": true,
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "check": "web-action",
+      "required": true,
+      "criteria": [
+        "AC-01"
+      ]
+    },
+    {
+      "check": "audit",
+      "required": true,
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "check": "deny-self",
+      "required": true,
+      "criteria": [
+        "AC-01"
+      ]
+    },
+    {
+      "check": "allow-other",
+      "required": true,
+      "criteria": [
+        "AC-02"
+      ]
+    },
+    {
+      "check": "ux-review",
+      "required": false,
+      "criteria": [
+        "AC-01"
+      ]
+    }
+  ],
+  "openIssues": []
+}

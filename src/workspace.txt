@@ -1,0 +1,1 @@
+{"version":1,"workspaceId":"demo","repositories":["api","web"],"checks":[{"id":"integration","kind":"automated","inputs":["api","web"],"cwd":"api","tool":"test","args":[],"timeoutSeconds":60,"harnessRevision":"1"}]}

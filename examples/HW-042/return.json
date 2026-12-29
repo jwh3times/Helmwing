@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "changeId": "HW-042",
+  "planRevision": 1,
+  "packetId": "P-02",
+  "taskId": "T2",
+  "repo": "transfers-api",
+  "upstream": [
+    {
+      "alias": "shared-contracts",
+      "commit": "5555555555555555555555555555555555555555"
+    }
+  ],
+  "returnId": "RET-1",
+  "contributor": "API engineer",
+  "candidate": "6666666666666666666666666666666666666666",
+  "notes": "Role check implemented. Verify direct requests.",
+  "questions": [],
+  "time": "2026-12-28T14:00:00Z"
+}

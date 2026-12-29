@@ -1,0 +1,15 @@
+{
+  "owner":"unassigned",
+  "weeks":0,
+  "safetyIncident":false,
+  "baselineBeforeOnboarding":false,
+  "independentReviewers":false,
+  "windowsQualified":false,
+  "linuxQualified":false,
+  "unaidedHandoff":false,
+  "twoToolCorrection":false,
+  "reviewWithinTwoMinutes":false,
+  "authorizedStudy":false,
+  "concreteBenefit":false,
+  "repeatStudy":false
+}

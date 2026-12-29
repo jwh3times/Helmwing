@@ -1,0 +1,40 @@
+test_alias_substitution_worktree (test_cli.CLI.test_alias_substitution_worktree) ... ok
+test_consent_and_report (test_cli.CLI.test_consent_and_report) ... ok
+test_descendant_pipe (test_cli.CLI.test_descendant_pipe) ... ok
+test_end_to_end (test_cli.CLI.test_end_to_end) ... ok
+test_environment_and_harness_drift (test_cli.CLI.test_environment_and_harness_drift) ... ok
+test_errors_and_timeout (test_cli.CLI.test_errors_and_timeout) ... ok
+test_graph_and_grammar (test_cli.CLI.test_graph_and_grammar) ... ok
+test_init (test_cli.CLI.test_init) ... ok
+test_lock_cancel_kill_recovery (test_cli.CLI.test_lock_cancel_kill_recovery) ... ok
+test_mid_run_dirtiness (test_cli.CLI.test_mid_run_dirtiness) ... ok
+test_plan_revision_and_multi_criterion (test_cli.CLI.test_plan_revision_and_multi_criterion) ... ok
+test_preflight_and_freshness (test_cli.CLI.test_preflight_and_freshness) ... Updated tag 'red' (was 956c74d)
+ok
+test_change_of_evidence_authority (test_increment_b.IncrementB.test_change_of_evidence_authority) ... ok
+test_collector_timeout (test_increment_b.IncrementB.test_collector_timeout) ... ok
+test_failed_export_keeps_current_packet (test_increment_b.IncrementB.test_failed_export_keeps_current_packet) ... ok
+test_human_isolated_from_runner (test_increment_b.IncrementB.test_human_isolated_from_runner) ... ok
+test_non_descendant (test_increment_b.IncrementB.test_non_descendant) ... ok
+test_order_identity_duplicates_and_reissue (test_increment_b.IncrementB.test_order_identity_duplicates_and_reissue) ... ok
+test_privacy_and_supersession (test_increment_b.IncrementB.test_privacy_and_supersession) ... ok
+test_question_and_filtered_decision (test_increment_b.IncrementB.test_question_and_filtered_decision) ... ok
+test_scope_modes (test_increment_b.IncrementB.test_scope_modes) ... ok
+test_cleanup_rejects_link (test_increment_c.IncrementC.test_cleanup_rejects_link) ... ok
+test_concurrent_writer_forced_termination_and_restart (test_increment_c.IncrementC.test_concurrent_writer_forced_termination_and_restart) ... ok
+test_grant_exact_single_use (test_increment_c.IncrementC.test_grant_exact_single_use) ... ok
+test_history_failure_precedence_and_retry (test_increment_c.IncrementC.test_history_failure_precedence_and_retry) ... ok
+test_lost_head_and_interrupted_cleanup_fail_closed (test_increment_c.IncrementC.test_lost_head_and_interrupted_cleanup_fail_closed) ... ok
+test_missing_root_and_parse_failure (test_increment_c.IncrementC.test_missing_root_and_parse_failure) ... ok
+test_packet_preview_preserves_active_credit (test_increment_c.IncrementC.test_packet_preview_preserves_active_credit) ... ok
+test_private_capture_cleanup_and_changed_inventory (test_increment_c.IncrementC.test_private_capture_cleanup_and_changed_inventory) ... ok
+test_gate_boundaries (test_pilot.Pilot.test_gate_boundaries) ... ok
+test_missing_and_safety (test_pilot.Pilot.test_missing_and_safety) ... ok
+test_no_false_advance (test_pilot.Pilot.test_no_false_advance) ... ok
+test_new_crate_and_feature_drift (test_policy.Policy.test_new_crate_and_feature_drift) ... ok
+test_tampered_vendor (test_policy.Policy.test_tampered_vendor) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 31.328s
+
+OK

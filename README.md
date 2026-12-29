@@ -1,0 +1,80 @@
+# Helmwing · Increment C
+
+**Rust CLI 0.3.0-c · December 29, 2026 · local MVP prototype**
+
+Helmwing links one specification to work in several Git repositories. The question in this build is whether a requester who also has approval rights can approve their own transfer. Four local suites pass even when the API permits the forbidden action. The shared check reveals the failure. The report identifies Payments as the owner and shows the correction to make.
+
+**Pilot status · Hold expansion.** Recovery and unattended verification are implemented. The Linux synthetic suite passed. Native Windows, independent team handoff and a four-week real pilot remain open. [Increment C](INCREMENT-C.md) links each backlog item to the evidence and limitations.
+
+## Build and run the demo
+
+A fresh clone contains the source and vendored dependencies. Use an x64 Windows or Linux host with Git on PATH, Python 3.11+, the pinned Rust 1.101.0 toolchain and a system linker. Run the build helper once to stage the native CLI. If you have the prebuilt ZIP, extract it and skip the clone and build steps.
+
+~~~sh
+git clone https://github.com/jwh3times/Helmwing.git
+cd Helmwing
+~~~
+
+**Windows PowerShell**
+
+~~~powershell
+py -3 -B tools/build.py
+py -3 -B demo.py
+~~~
+
+**Linux**
+
+~~~sh
+python3 -B tools/build.py
+python3 -B demo.py
+~~~
+
+To inspect the results without executing checks, open [the blocked review](samples/blocked.html) and [the corrected review](samples/ready.html) locally in a browser. The CLI needs Git and each configured check tool. Python runs the fixture.
+
+The demo creates four independent repositories and a control directory under a new temporary path. It authorizes only its own fixture commands. The first blocked result is expected. At the end the command prints the output directory and exits successfully. Specify an unused directory as the final argument to retain a named run. The script refuses an existing destination.
+
+| Open in order | What changed | Expected decision |
+|---|---|---|
+| [Blocked](samples/blocked.html) | Four local checks, one positive integration control and a simulated UX check pass. Direct self-approval succeeds. | Blocked |
+| [Stale](samples/stale.html) | Only the API candidate changed. Its handoff and three checks need attention. | Review required |
+| [Ready](samples/ready.html) | The replacement API return is present. The requester gets 403. A separate approver gets 200 then 409 with exactly one event. | Ready for review |
+| [Revised](samples/revised.html) | A lead clarifies the manager rule. The plan is reconfirmed and the old receipt is rejected. | Review required |
+| [Reverified](samples/reverified.html) | Revised packets, fresh returns and current evidence cover version 2. | Ready for review |
+| [Inconclusive](samples/inconclusive.html) | The event collector fails to acknowledge the batch. | Review required |
+| [Resumed](samples/resumed.html) | A preauthorized worker reruns only the interrupted check. Both attempts remain in [history](samples/history.json). | Ready for review |
+
+Compare [API packet v1](samples/packet-transfers-api.json), [web packet v1](samples/packet-accounting-web.json) and [API packet v2](samples/packet-v2-transfers-api.json). Each report has a matching v1 JSON export. All contributors and the reviewer in these examples are simulated. No agent runs, network calls, pushes or merges occur in the demo.
+
+## Package map
+
+- [Operator guide](OPERATIONS.md) covers manual use, trust, returns, evidence, export and recovery.
+- [Increment C](INCREMENT-C.md) covers C01–C05. [Increment B](INCREMENT-B.md) preserves the earlier handoff design. [Validation record](validation/RESULTS.md) separates test evidence from outstanding qualification.
+- [Rust decision](ADR/0013-Rust.md) supersedes the earlier Go recommendation. The [dependency policy](DEPENDENCIES.md) explains the lock, offline source inventory, checks, updates and signature.
+- [Product requirements](Helmwing-PRD.md), [MVP specification](MVP-SPEC.md), [backlog](Helmwing-MVP-Backlog.csv), [architecture](ARCHITECTURE.md), [agent contract](AGENT-CONTRACT.md) and [pilot](validation/PILOT.md) preserve the longer-term product plan.
+
+After building, the Linux binary is under `bin/linux-amd64`. The Windows executable is under `bin/windows-amd64`. The separate prototype ZIP uses a local test signature. Verification instructions in DEPENDENCIES.md apply to a pristine ZIP extraction. The Windows executable has yet to run on a native Windows host. Use fresh private state for a pilot. The [independent handoff](validation/HANDOFF.md) and [pilot worksheet](validation/pilot-template.csv) are included.
+
+## Build and test from source
+
+With Rust 1.101.0, its native target, a system linker, Git and Python 3.11+, run from the project root. Substitute `python` or `py -3` for `python3` as needed.
+
+~~~sh
+python3 -B tools/policy.py
+cargo fmt --check
+cargo test --frozen
+python3 -B tools/build.py
+python3 -B -m unittest discover -s tests -v
+python3 -B demo.py
+~~~
+
+The build helper remaps the absolute checkout path to `/helmwing` in compiler diagnostics. On Linux with MinGW and the Windows GNU Rust target installed, use `python3 -B tools/build.py --windows-gnu` for the cross-build. The default build stages a replacement native executable under `bin`. Cargo reads the included vendor directory. The optional wire format validator requires the Python packages in `tools/requirements.txt`. Install them in a separate environment and run `python3 -B tools/validate.py`. The independent Python reference in `tools/demo.py` is for design comparison. The top-level demo exercises the Rust product.
+
+## Evaluate the prototype on another machine
+
+Run the staged test suite, demo, 16 synthetic cases and performance harness from the project root. The destination must be new and outside the release directory. The command does not install packages or modify an existing checkout.
+
+~~~powershell
+py -3 -B tools/qualify.py ..\helmwing-windows-results
+~~~
+
+See [the pilot runbook](validation/PILOT.md) for required evidence and the distinction between automated qualification and a field trial. The [current decision](validation/decision.json) remains on hold.

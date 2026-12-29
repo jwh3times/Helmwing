@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "changeId": "HW-042",
+  "planRevision": 1,
+  "packetId": "P-1-00b93f2612475f85d6da",
+  "taskId": "T1",
+  "repo": "shared-contracts",
+  "upstream": [],
+  "returnId": "RET-P-1-00b93f2612475f85d6da",
+  "contributor": "Simulated contracts engineer",
+  "candidate": "f314a2f54af80fe241d993832dc855a74db30c77",
+  "questions": [],
+  "notes": "Reviewed the actor IDs.",
+  "time": "2026-12-29T07:02:19Z"
+}

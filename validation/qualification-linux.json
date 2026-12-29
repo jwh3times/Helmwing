@@ -1,0 +1,22 @@
+{
+  "os": "Linux",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "git": "git version 2.56.1",
+  "cli": "0.3.0-c",
+  "sha256": "81b2283a07bbc4f4f16342eabb1f23ed423d9ef288df005fe6faadd5645a2212",
+  "checks": {
+    "tests": 0,
+    "demo": 0,
+    "seeded cases": 0,
+    "scale": 0
+  },
+  "manual": [
+    "Verify host isolation",
+    "Review scale on representative hardware",
+    "Confirm independent keyboard and zoom review",
+    "Rehearse unaided handoff and removal"
+  ],
+  "statusP95ms": 112.985,
+  "reportP95ms": 114.629
+}

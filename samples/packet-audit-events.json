@@ -1,0 +1,47 @@
+{
+  "base": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+  "changeId": "HW-042",
+  "checks": [
+    "allow-other",
+    "audit",
+    "deny-self"
+  ],
+  "contracts": [
+    "Transfer v1"
+  ],
+  "criteria": [
+    {
+      "id": "AC-01",
+      "text": "Reject self-approval with HTTP 403, pending state and no approval event. Hide the web action."
+    },
+    {
+      "id": "AC-02",
+      "text": "Allow a different authorized actor to approve exactly once, with both IDs in the event."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "rationale": "The requester must never authorize the same transfer.",
+      "text": "General approval permission does not override separation of duties."
+    }
+  ],
+  "escalation": "Advisory boundary. Work only in audit-events. Return questions to Events before expanding scope. This packet supersedes prior packets for this task.",
+  "exclusions": [
+    "Do not redesign sign-in or deploy services."
+  ],
+  "packetId": "P-4-c98b5721a53beec7768a",
+  "planRevision": 1,
+  "repo": "audit-events",
+  "specRevision": 1,
+  "taskId": "T4",
+  "upstream": [
+    {
+      "alias": "shared-contracts",
+      "commit": "f314a2f54af80fe241d993832dc855a74db30c77"
+    }
+  ],
+  "version": 1,
+  "work": "Check both IDs and exactly one success event. Shared intent \u2014 Require an independent approver for every transfer.",
+  "workspaceId": "accounting"
+}

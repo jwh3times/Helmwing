@@ -1,0 +1,43 @@
+{
+  "base": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+  "changeId": "HW-042",
+  "checks": [
+    "deny-self",
+    "ux-review",
+    "web-action"
+  ],
+  "contracts": [
+    "Transfer v1"
+  ],
+  "criteria": [
+    {
+      "id": "AC-01",
+      "text": "Reject self-approval with HTTP 403, pending state and no approval event. Hide the web action."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "rationale": "The requester must never authorize the same transfer.",
+      "text": "General approval permission does not override separation of duties."
+    }
+  ],
+  "escalation": "Advisory boundary. Work only in accounting-web. Return questions to Web before expanding scope. This packet supersedes prior packets for this task.",
+  "exclusions": [
+    "Do not redesign sign-in or deploy services."
+  ],
+  "packetId": "P-3-771f438c047a0b1338f2",
+  "planRevision": 1,
+  "repo": "accounting-web",
+  "specRevision": 1,
+  "taskId": "T3",
+  "upstream": [
+    {
+      "alias": "shared-contracts",
+      "commit": "f314a2f54af80fe241d993832dc855a74db30c77"
+    }
+  ],
+  "version": 1,
+  "work": "Hide the approval action from the requester. Shared intent \u2014 Require an independent approver for every transfer.",
+  "workspaceId": "accounting"
+}

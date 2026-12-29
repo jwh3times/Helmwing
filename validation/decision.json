@@ -1,0 +1,56 @@
+{
+  "owner": "unassigned",
+  "baseline": 0,
+  "pilot": 0,
+  "decision": "hold",
+  "nextAction": "Complete the missing qualification and pilot evidence.",
+  "detected": 8,
+  "seeded": 10,
+  "falseBlocks": 0,
+  "controls": 5,
+  "trialPlatform": "Linux",
+  "teams": 0,
+  "reviewers": 0,
+  "activeBaseline": {
+    "n": 0,
+    "median": null
+  },
+  "activePilot": {
+    "n": 0,
+    "median": null
+  },
+  "setup": {
+    "n": 0,
+    "median": null
+  },
+  "preparation": {
+    "n": 0,
+    "median": null
+  },
+  "baselineMisses": 0,
+  "pilotMisses": 0,
+  "eligibleTeams": 0,
+  "repeatTeams": 0,
+  "confounders": {},
+  "improvement": null,
+  "missing": [
+    "five baselines",
+    "ten real changes",
+    "two teams",
+    "three independent reviewers",
+    "nonzero baseline",
+    "setup per team",
+    "repeat opportunity per team",
+    "agent-assisted change",
+    "four weeks",
+    "decision owner assigned",
+    "baselineBeforeOnboarding",
+    "independentReviewers",
+    "windowsQualified",
+    "linuxQualified",
+    "unaidedHandoff",
+    "twoToolCorrection",
+    "reviewWithinTwoMinutes",
+    "authorizedStudy"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "workspaceId": "accounting",
+  "changeId": "HW-042",
+  "planRevision": 1,
+  "packetId": "P-02",
+  "taskId": "T2",
+  "repo": "transfers-api",
+  "upstream": [
+    {
+      "alias": "shared-contracts",
+      "commit": "5555555555555555555555555555555555555555"
+    }
+  ],
+  "specRevision": 1,
+  "base": "2222222222222222222222222222222222222222",
+  "work": "Reject self-approval before changing state.",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "text": "Reject self-approval with HTTP 403, pending state and no approval event. Hide the web action."
+    },
+    {
+      "id": "AC-02",
+      "text": "Allow a different authorized actor to approve exactly once, with both IDs in the event."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "General approval permission does not override separation of duties.",
+      "rationale": "The requester must never authorize the same transfer."
+    }
+  ],
+  "contracts": [
+    "Transfer v1"
+  ],
+  "exclusions": [
+    "Do not redesign sign-in or deploy services."
+  ],
+  "checks": [
+    "authorization",
+    "deny-self",
+    "allow-other"
+  ],
+  "escalation": "Return questions to Payments before expanding scope."
+}

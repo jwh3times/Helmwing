@@ -1,0 +1,218 @@
+{
+  "attempts": [
+    {
+      "check": "allow-other",
+      "ended": "2026-12-29T07:02:20.142816438Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "956c74d42b1b010ed5d0b8758e8d78a2f822cdc7"
+      },
+      "reason": "ONCE",
+      "sequence": 1,
+      "started": "2026-12-29T07:02:19.997077737Z",
+      "status": "passed"
+    },
+    {
+      "check": "audit",
+      "ended": "2026-12-29T07:02:20.331335761Z",
+      "inputs": {
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08"
+      },
+      "reason": "BATCH",
+      "sequence": 2,
+      "started": "2026-12-29T07:02:20.206298565Z",
+      "status": "passed"
+    },
+    {
+      "check": "authorization",
+      "ended": "2026-12-29T07:02:20.536624342Z",
+      "inputs": {
+        "transfers-api": "956c74d42b1b010ed5d0b8758e8d78a2f822cdc7"
+      },
+      "reason": "ROLE",
+      "sequence": 3,
+      "started": "2026-12-29T07:02:20.414148385Z",
+      "status": "passed"
+    },
+    {
+      "check": "contract",
+      "ended": "2026-12-29T07:02:20.715757024Z",
+      "inputs": {
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77"
+      },
+      "reason": "IDS",
+      "sequence": 4,
+      "started": "2026-12-29T07:02:20.599200787Z",
+      "status": "passed"
+    },
+    {
+      "check": "deny-self",
+      "ended": "2026-12-29T07:02:20.993319198Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "956c74d42b1b010ed5d0b8758e8d78a2f822cdc7"
+      },
+      "reason": "SELF_ALLOWED",
+      "sequence": 5,
+      "started": "2026-12-29T07:02:20.762729087Z",
+      "status": "failed"
+    },
+    {
+      "check": "web-action",
+      "ended": "2026-12-29T07:02:21.170505136Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec"
+      },
+      "reason": "WEB",
+      "sequence": 6,
+      "started": "2026-12-29T07:02:21.064177475Z",
+      "status": "passed"
+    },
+    {
+      "check": "allow-other",
+      "ended": "2026-12-29T07:02:22.130871505Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "ONCE",
+      "sequence": 7,
+      "started": "2026-12-29T07:02:22.019340251Z",
+      "status": "passed"
+    },
+    {
+      "check": "authorization",
+      "ended": "2026-12-29T07:02:22.408319061Z",
+      "inputs": {
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "ROLE",
+      "sequence": 8,
+      "started": "2026-12-29T07:02:22.271755947Z",
+      "status": "passed"
+    },
+    {
+      "check": "deny-self",
+      "ended": "2026-12-29T07:02:22.575057486Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "SELF_DENIED",
+      "sequence": 9,
+      "started": "2026-12-29T07:02:22.472780764Z",
+      "status": "passed"
+    },
+    {
+      "check": "allow-other",
+      "ended": "2026-12-29T07:02:24.318848995Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "ONCE",
+      "sequence": 10,
+      "started": "2026-12-29T07:02:24.204556167Z",
+      "status": "passed"
+    },
+    {
+      "check": "audit",
+      "ended": "2026-12-29T07:02:24.493860645Z",
+      "inputs": {
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08"
+      },
+      "reason": "BATCH",
+      "sequence": 11,
+      "started": "2026-12-29T07:02:24.374694009Z",
+      "status": "passed"
+    },
+    {
+      "check": "authorization",
+      "ended": "2026-12-29T07:02:24.628593914Z",
+      "inputs": {
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "ROLE",
+      "sequence": 12,
+      "started": "2026-12-29T07:02:24.538623308Z",
+      "status": "passed"
+    },
+    {
+      "check": "contract",
+      "ended": "2026-12-29T07:02:24.760694157Z",
+      "inputs": {
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77"
+      },
+      "reason": "IDS",
+      "sequence": 13,
+      "started": "2026-12-29T07:02:24.673540759Z",
+      "status": "passed"
+    },
+    {
+      "check": "deny-self",
+      "ended": "2026-12-29T07:02:24.910315763Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "SELF_DENIED",
+      "sequence": 14,
+      "started": "2026-12-29T07:02:24.803339197Z",
+      "status": "passed"
+    },
+    {
+      "check": "web-action",
+      "ended": "2026-12-29T07:02:25.084787012Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec"
+      },
+      "reason": "WEB",
+      "sequence": 15,
+      "started": "2026-12-29T07:02:24.98271344Z",
+      "status": "passed"
+    },
+    {
+      "check": "allow-other",
+      "ended": "2026-12-29T07:02:25.766183102Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "COLLECTOR_TIMEOUT",
+      "sequence": 16,
+      "started": "2026-12-29T07:02:25.502676367Z",
+      "status": "inconclusive"
+    },
+    {
+      "check": "allow-other",
+      "ended": "2026-12-29T07:02:26.197138207Z",
+      "inputs": {
+        "accounting-web": "e0ea1ea8643a91c94bb81d0a3c0433f5130dc7ec",
+        "audit-events": "9780169e89433d2f49fd76f41ad83818d0cd8e08",
+        "shared-contracts": "f314a2f54af80fe241d993832dc855a74db30c77",
+        "transfers-api": "0790e2a27f3bdbfc9447a803aed8b86046ab1553"
+      },
+      "reason": "ONCE",
+      "sequence": 17,
+      "started": "2026-12-29T07:02:26.092676824Z",
+      "status": "passed"
+    }
+  ],
+  "changeId": "HW-042",
+  "generation": 62,
+  "notice": "Historical outcomes only. Run status for current credit."
+}
