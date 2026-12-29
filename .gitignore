@@ -1,0 +1,11 @@
+/target/
+**/__pycache__/
+**/.local/
+*.key
+*.pfx
+*.p12
+/exports/
+/bin/
+/SHA256SUMS*
+/security/signer.pem
+/security/provenance.json
