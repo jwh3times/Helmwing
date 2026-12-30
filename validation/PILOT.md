@@ -2,6 +2,12 @@
 
 Before onboarding, identify two teams, three independent reviewers, a volunteer lead per team, a pilot owner and a stop authority. Agree on allowed repositories, retention, cleanup and permission to collect timing data. Keep identifiers pseudonymous. No code, prompts, credentials or private paths in the worksheet.
 
+## Increment E safety pause
+
+Review the [observation incident](../ADR/0015-Current-evidence.md) with the stop authority. Before enrolling participants, independently repeat the mandatory prompt-change and replay case on current builds. Keep the earlier decision file unchanged. A successful automated run grants no field clearance.
+
+The deterministic qualification suite requires each predeclared outcome to match, including all valid controls. An unexpected control block fails engineering qualification before the study scorer runs. The original section 13 threshold remains at most one of five. Preserve the failed attempt and investigate rather than editing a bundle.
+
 ## Protocol
 
 - Sample at least five baseline changes before onboarding. Match later trials on repository count, criteria count and complexity. Use active minutes from opening the change to correctly naming scope, blockers and next step. Pause for queues. Count plan preparation separately.
@@ -16,7 +22,7 @@ Require zero unsafe ready results, at least eight detected and attributed mismat
 
 ## Current decision
 
-**Hold M1.** [decision.json](decision.json) records zero enrolled teams and no real observations. The owner is unassigned. Appoint a decision owner and stop authority, confirm local data handling and collect the baseline before training. Do not count a generated fixture, a self-test or a scripted handoff as a participant. [The independent exercise](HANDOFF.md) is for a receiving team.
+**Pause rollout and hold M1.** The project owner is the initial product decision owner for E. The historical [D decision](decision.json) records an unassigned study, zero enrolled teams and no real observations. Designate a stop authority and independent reviewers, confirm local data handling and collect the baseline before training. Do not count a generated fixture, a self-test or a scripted handoff as a participant. [The independent exercise](HANDOFF.md) is for a receiving team.
 
 ## Predeclared automated controls
 
@@ -62,10 +68,10 @@ Both native runs must complete the existing regression suite. The scorer uses th
 
 ## Making the decision
 
-Run these from the project root. The first command reproduces the current hold using blank templates and the included Linux run. For an actual decision, supply both new host directories with the private study files.
+Run these from the project root. The first command shows missing study evidence. The D Linux bundle belongs to the earlier source revision and must be rejected by E. For an actual decision, supply both new host directories with the private study files.
 
 ~~~sh
-python3 -B tools/pilot.py validation/pilot-template.csv validation/study-template.json validation/D-linux
+python3 -B tools/pilot.py validation/pilot-template.csv validation/study-template.json
 python3 -B tools/pilot.py ../cases.csv ../study.json ../host-linux ../host-windows
 ~~~
 

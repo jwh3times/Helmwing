@@ -1,3 +1,32 @@
+# Increment E · Local engineering evidence
+
+**Pause field rollout. Hold M1.** During the D review, replaying a stale mandatory observation after changing its prompt restored readiness. The engineering reproduction used disposable checkouts. No real participant was involved. Preserve [the D decision](decision.json) as the earlier study record. See [ADR 0015](../ADR/0015-Current-evidence.md) and [the pilot runbook](PILOT.md) for the E safety boundary.
+
+## Independent clearance still required
+
+On a fresh operator-owned workspace, require the human observation and complete all other work. Issue and answer it. Save the response privately, change only the prompt, inspect live status, then try to reuse the response. Confirm that readiness stays withheld. Restore the original prompt and attempt the import again after the observed change. Require a fresh issued request. Repeat with changed commits, a revised plan, a replaced request, an edited answer and a v1 observation. Record host, version, input change, resulting decision, exit and any assistance. Preserve private evidence with the stop authority. No automated run counts as an independent sign-off.
+
+## Local checks
+
+Windows x64, Python 3.14.10, Git 2.56.1 for Windows and Rust 1.101.0 MSVC. The staged CLI reports 0.5.0-e. Eight Rust tests, frozen build, formatting, policy, fresh vendor comparison, Cargo Audit and Cargo Deny passed. Contract validation covered ten schemas, five negative controls, 27 backlog records and the existing report and packet samples. The unsigned ZIP extracted successfully and the packaged executable matched the live shipping evidence.
+
+In a separate synthetic two-repository lab the cart and quote suites passed. The combined check observed 0 and 599 cents respectively at the 5000-cent threshold. A revised quote candidate invalidated the quote and combined checks. The unaffected cart retained credit. Reissue and selective retry restored readiness. Both generated reports passed five offline viewport and zoom configurations each in headless Edge. Interactive registration recorded both private bindings. Human review and unaided accessibility testing remain open.
+
+An initial native qualification stopped at the Unicode demo path because redirected Python output used a legacy Windows code page. A regression reproduced the failure. The demo and qualification tools now select UTF-8 for redirected output. Keep the failed attempt separate from later runs.
+
+## Fresh Windows qualification at 2314f8c
+
+The complete rerun passed. Of 52 Python tests, 49 passed and three Linux or Unix cases were skipped (descendant pipes, signals and symlink cleanup). The Unicode-directory demonstration passed. All 16 synthetic outcomes matched. Eight of ten seeded mismatches earned attribution, zero of five valid controls were blocked and no seeded unsafe readiness occurred. Stale and unavailable evidence received zero detection credit. X01 remains a known undeclared-consumer blind spot. A separate offline Edge 159 run passed 35 layout and keyboard checks on seven newly generated transfer reports.
+
+| Operation | Warm median | Warm p95 | Target |
+|---|---:|---:|---:|
+| Status | 972.555 ms | 1140.549 ms | Under 3000 ms |
+| HTML report | 975.462 ms | 1152.518 ms | Under 5000 ms |
+
+Each operation used 30 warm samples after a cold run with eight repositories, 20 criteria and 40 checks. These measurements describe this Windows development host only. The scorer validated the private bundle and returned hold (exit 2) with blank study templates. Zero real cases were enrolled. No matching E Linux run, independent host isolation, manual review, clean removal, real two-tool handoff or field pilot is claimed. The engineering safety pause remains in effect.
+
+---
+
 # Increment D validation · December 29, 2026
 
 **Hold M1.** The [decision record](decision.json) uses the blank field templates and one [Linux automation run](D-linux/qualification.json). It records zero enrolled teams, zero baselines and zero real pilot changes. Independent handoff, native Windows evidence from the pilot environment, operator reviews and PRD §13 outcomes remain outstanding.
