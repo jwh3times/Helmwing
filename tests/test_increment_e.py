@@ -22,24 +22,28 @@ class Adoption(unittest.TestCase):
             self.assertEqual(json.loads(result.stderr)["exit"], 3)
 
     def test_replayed_review(self):
-        s = Session(self.root / "lab", True)
-        plan = s.cwd / "plans/HW-042.json"
-        p = json.loads(plan.read_bytes())
-        p["links"][-1]["required"] = True
-        write(plan, p)
-        s.fix()
-        s.call("plan", "--confirm")
-        s.complete()
-        s.verify(rc=2)
+        from tools.review_lab import prepare_review
+        s = prepare_review(self.root / "lab")
         s.manual()
         s.status(0)
+        answer = s.root / "observation.json"
+        original_answer = json.loads(answer.read_bytes())
+        args = ("record", "--observation", str(answer))
+        s.call(*args)
+        write(answer, dict(original_answer, statement="Changed statement"))
+        s.call(*args, rc=3)
+        legacy = dict(original_answer, version=1)
+        del legacy["requestId"]
+        write(answer, legacy)
+        s.call(*args, rc=3)
+        s.status(0)
+        write(answer, original_answer)
         workspace = s.cwd / "workspace.json"
         w = json.loads(workspace.read_bytes())
         original = w["checks"][-1]["prompt"]
         w["checks"][-1]["prompt"] = "Did the other approver see both identities?"
         write(workspace, w)
         s.status(2)
-        args = ("record", "--observation", str(s.root / "observation.json"))
         s.call(*args, rc=3)
         s.status(2)
         w["checks"][-1]["prompt"] = original

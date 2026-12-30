@@ -197,17 +197,23 @@ pub fn run(args: &[String]) -> Result<u8> {
     if a == ["doctor"] {
         show(&b, None)?;
         if w.repositories.len() < 2 {
-            findings.push(json!("Register at least two repositories."))
+            findings.push(json!(
+                "Register at least two repositories with helmwing repo add ALIAS PATH."
+            ))
         }
         if !w
             .checks
             .iter()
             .any(|c| matches!(c,Definition::Automated(x) if x.inputs.len()>1))
         {
-            findings.push(json!("Add a combined automated check."))
+            findings.push(json!(
+                "Add a combined automated check with helmwing check add. See helmwing guide."
+            ))
         }
         if w.repositories.len() != b.roots.len() {
-            findings.push(json!("Bind every alias."))
+            findings.push(json!(
+                "Bind every alias with helmwing repo bind ALIAS PATH."
+            ))
         }
         for t in &b.tools {
             if !Path::new(&t.executable).is_absolute() || !Path::new(&t.executable).is_file() {

@@ -4,5 +4,6 @@ def preview(subtotal):
 
 
 if __name__ == "__main__":
-    assert preview(5000) == 0
-    assert preview(4999) == 599
+    for subtotal, expected in [(4999, 599), (5000, 0), (5001, 0)]:
+        if preview(subtotal) != expected:
+            raise SystemExit(f"Expected {expected} cents at {subtotal}")

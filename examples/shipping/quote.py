@@ -4,5 +4,7 @@ def fee(subtotal):
 
 
 if __name__ == "__main__":
-    assert fee(4900) == 599
-    assert fee(5100) == 0
+    # This local suite deliberately misses the exact boundary.
+    for subtotal, expected in [(4900, 599), (5100, 0)]:
+        if fee(subtotal) != expected:
+            raise SystemExit(f"Expected {expected} cents at {subtotal}")

@@ -4,6 +4,8 @@ Before onboarding, identify two teams, three independent reviewers, a volunteer 
 
 ## Increment E safety pause
 
+Use the [independent replay exercise](REPLAY.md) and its separate worksheet before scheduling the [dogfooding exercise](DOGFOOD.md). The shipping demo, automated replay tests and disposable instruction snapshots are engineering evidence only.
+
 Review the [observation incident](../ADR/0015-Current-evidence.md) with the stop authority. Before enrolling participants, independently repeat the mandatory prompt-change and replay case on current builds. Keep the earlier decision file unchanged. A successful automated run grants no field clearance.
 
 The deterministic qualification suite requires each predeclared outcome to match, including all valid controls. An unexpected control block fails engineering qualification before the study scorer runs. The original section 13 threshold remains at most one of five. Preserve the failed attempt and investigate rather than editing a bundle.

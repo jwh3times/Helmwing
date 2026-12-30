@@ -397,6 +397,10 @@ fn execute(o: &Options) -> Result<u8> {
 }
 fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["guide"] {
+        print!("{}", include_str!("guide.txt"));
+        return std::process::ExitCode::SUCCESS;
+    }
     if args.is_empty()
         || args == ["--help"]
         || (args.len() == 2

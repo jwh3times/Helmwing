@@ -1,0 +1,34 @@
+First run | Replace uppercase placeholders with your own values.
+Start in an empty control directory outside two disposable Git checkouts.
+
+1  Register the checkouts. Review paths before saving.
+   helmwing setup
+   For automation use helmwing init then helmwing repo add ALIAS PATH for each.
+
+2  Bind a trusted executable and declare checks. Use comma-separated aliases.
+   helmwing tool bind TOOL ABSOLUTE-PATH
+   helmwing check add NAME CWD INPUTS TOOL exit-1 -- ARG
+   Add a local check for each repository and a shared check with both inputs.
+   Use exit-1 only when exit 1 means an assertion failed.
+   helmwing doctor
+
+3  Write one testable rule. Use an ID like SHIP-1. Repeat task for each alias.
+   helmwing change new ID OWNER "Shared intent" "Observable requirement"
+   helmwing change task ID ALIAS OWNER "Work" AC-01 -
+   helmwing change draft ID
+   helmwing preflight ID
+   helmwing plan ID
+
+4  Resolve findings and review scope before confirming. Follow plan order.
+   helmwing plan ID --confirm
+   helmwing packet ID --repo ALIAS --out NEW-FILE
+   Review each returned commit in its checkout before recording it.
+   helmwing record ID --repo ALIAS --head HEAD --contributor NAME
+
+5  Inspect every command and input before granting execution trust.
+   helmwing verify ID --dry-run
+   helmwing verify ID --trust TOKEN
+   helmwing status ID
+   helmwing report ID --out NEW-FILE
+
+Setup grants no execution trust. Readiness grants no merge approval.

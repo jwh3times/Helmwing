@@ -75,18 +75,21 @@ def rehearse(root, setup_only=False):
     for alias in ("quote", "cart"):
         handoff(alias, "-initial")
     failed = verify(1)
-    assert [(r["check"], r["status"]) for r in failed["results"]] == [
-        ("cart", "passed"), ("quote", "passed"), ("shipping", "failed")]
+    if [(r["check"], r["status"]) for r in failed["results"]] != [
+            ("cart", "passed"), ("quote", "passed"), ("shipping", "failed")]:
+        raise RuntimeError("Expected only the cross-repository check to fail")
     cli("report", CHANGE, "--out", root / "blocked.html")
     cli("report", CHANGE, "--json", "--out", root / "blocked.json")
     source = root / "quote" / "quote.py"
     source.write_bytes(source.read_bytes().replace(b"> 5000", b">= 5000"))
     git(source.parent, "commit", "-qam", "Include exact free shipping boundary")
     stale = json.loads(cli("status", CHANGE, "--json", rc=2))
-    assert [r["check"] for r in stale["results"] if r["status"] == "stale"] == ["quote", "shipping"]
+    if [r["check"] for r in stale["results"] if r["status"] == "stale"] != ["quote", "shipping"]:
+        raise RuntimeError("Expected quote and shipping evidence to become stale")
     cli("status", CHANGE, "--against", root / "blocked.json", rc=3)
     handoff("quote", "-fixed")
-    assert verify(0, "--retry")["decision"] == "ready-for-review"
+    if verify(0, "--retry")["decision"] != "ready-for-review":
+        raise RuntimeError("Expected readiness after selective retry")
     cli("report", CHANGE, "--out", root / "ready.html")
     cli("report", CHANGE, "--json", "--out", root / "ready.json")
     cli("status", CHANGE, "--against", root / "ready.json")

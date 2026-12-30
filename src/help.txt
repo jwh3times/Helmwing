@@ -1,4 +1,5 @@
 Helmwing 0.5.0-e  |  Local multi-repository verification
+  helmwing guide                      First run and safe handoff steps
   helmwing init
   helmwing setup                      Interactive registration in a new control directory
   helmwing repo add|bind ALIAS PATH [BASE]

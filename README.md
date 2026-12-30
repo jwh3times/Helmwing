@@ -6,6 +6,12 @@ Helmwing links one specification to work in several Git repositories. The questi
 
 **Field rollout paused.** A stale mandatory human response could restore readiness in D. E requires a current review request. Independent reproduction, both native qualifications, unaided handoff and the section 13 field study remain open. The [recorded D decision](validation/decision.json) is historical.
 
+## First run and upgrades
+
+After building, run `py -3 -B tools/install.py "$HOME\Helmwing-Local"` in PowerShell or `python3 -B tools/install.py "$HOME/Helmwing-Local"` on Linux. Choose a private parent directory. The installer copies just the staged native executable into a new directory named by version and build digest, checks the bytes and version, and prints its location. It never changes PATH. Keep the checkout for exercises and documentation. Run the printed executable with `guide` for a read-only walkthrough.
+
+For upgrades, stop writers and privately back up the complete control directory before switching. Build reviewed sources and repeat the install command. Existing directories are preserved. Verify the full digest independently before trusting a build. Keep the previous executable with its matching workspace backup for rollback. See [the upgrade procedure](INCREMENT-E.md) and [independent safety exercise](validation/REPLAY.md).
+
 ## Try Increment E
 
 [Register two existing repositories, author a plan and rehearse a shipping mismatch](INCREMENT-E.md). Use a new sibling directory after building. Run `py -3 -B tools/rehearse.py ..\shipping-lab --setup-only` on Windows or `python3 -B tools/rehearse.py ../shipping-lab --setup-only` on Linux. Omit the final flag in a different new directory for a worked example. Both exercises use synthetic local repositories. No real agent is invoked.
