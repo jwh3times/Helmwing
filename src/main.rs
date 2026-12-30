@@ -25,6 +25,7 @@ impl From<io::Error> for Problem {
     }
 }
 macro_rules! ensure{($ok:expr,$($arg:tt)*)=>{if !($ok){return Err(invalid(format!($($arg)*)))}}}
+mod author;
 mod contract;
 mod handoff;
 mod maintenance;
@@ -154,7 +155,8 @@ fn parse(args: Vec<String>) -> Result<Options> {
         ensure!(
             matches!(
                 o.cmd.as_str(),
-                "packet"
+                "request"
+                    | "packet"
                     | "record"
                     | "status"
                     | "report"
@@ -201,6 +203,7 @@ fn parse(args: Vec<String>) -> Result<Options> {
     );
     ensure!(
         o.cmd == "verify"
+            || (o.cmd == "request" && !o.retry && o.trust.is_empty() && !o.batch)
             || (!o.dry || matches!(o.cmd.as_str(), "record" | "packet" | "report" | "cleanup"))
                 && !o.retry
                 && o.check.is_none()
@@ -264,23 +267,49 @@ fn parse(args: Vec<String>) -> Result<Options> {
 fn scaffold() -> Result<u8> {
     private("plans")?;
     let mut fresh = false;
+    let workspace_id = if Path::new("workspace.json").try_exists()? {
+        maintenance::plain(Path::new("workspace.json"))?;
+        let w: Workspace = serde_json::from_str(&read("workspace.json")?)
+            .map_err(|_| invalid("invalid existing workspace"))?;
+        ensure!(
+            w.version == 1
+                && regex_lite::Regex::new("^[a-z][a-z0-9-]{0,62}$")
+                    .unwrap()
+                    .is_match(&w.workspace_id),
+            "unsupported workspace"
+        );
+        w.workspace_id
+    } else {
+        ensure!(
+            !Path::new(".local/bindings.json").try_exists()?,
+            "restore workspace.json before reusing local bindings"
+        );
+        format!(
+            "local-{}",
+            time::OffsetDateTime::now_utc().unix_timestamp_nanos()
+        )
+    };
     for (path, data) in [
         (".gitignore", "/.local/\n/exports/\n"),
         ("workspace.json", include_str!("workspace.txt")),
         (".local/bindings.json", include_str!("bindings.txt")),
     ] {
         if !Path::new(path).try_exists()? {
+            let data = data.replace(
+                "\"workspaceId\":\"local\"",
+                &format!("\"workspaceId\":\"{workspace_id}\""),
+            );
             create(path, data.as_bytes())?;
             fresh |= path != ".gitignore"
         }
     }
     if fresh {
         emit(
-            &json!({"next":"Edit workspace.json and .local/bindings.json, ignore .local/ and exports/ in version control, then repeat init."}),
+            &json!({"next":"Check ignore rules, then use repo add ALIAS PATH for each checkout and run doctor."}),
             true,
         )
     } else {
-        emit(&json!(repos(&Context::load()?.b)?), true)
+        return author::list();
     }
     Ok(0)
 }
@@ -290,6 +319,7 @@ fn execute(o: &Options) -> Result<u8> {
         return preflight::run(o);
     }
     private(".local")?;
+    let _workspace = lock(".local")?;
     if o.cmd == "init" {
         return scaffold();
     }
@@ -319,6 +349,7 @@ fn execute(o: &Options) -> Result<u8> {
         o.repo
     );
     let result = match o.cmd.as_str() {
+        "request" => handoff::request(o, &p, &s, &mut l, dir),
         "packet" | "record" => handoff::handle(o, &p, &s, dir, &mut l),
         "plan" => {
             let old = l.confirmations.last().cloned().unwrap_or_default();
@@ -335,7 +366,11 @@ fn execute(o: &Options) -> Result<u8> {
                 info["currentSpec"] = json!(p.text);
                 info["currentPlan"] = json!(p.plan_text)
             }
-            emit(&info, o.json);
+            if o.json {
+                emit(&info, true)
+            } else {
+                report::plan(&info)
+            }
             Ok(0)
         }
         "verify" => runner::verify(o, &p, &s, dir, &mut l, &lease),
@@ -362,11 +397,18 @@ fn execute(o: &Options) -> Result<u8> {
 }
 fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args.is_empty() || args.iter().any(|x| x == "--help") {
+    if args.is_empty()
+        || args == ["--help"]
+        || (args.len() == 2
+            && args[1] == "--help"
+            && include_str!("help.txt")
+                .lines()
+                .any(|line| line.split_whitespace().nth(1) == Some(args[0].as_str())))
+    {
         println!("{}", include_str!("help.txt"));
         return std::process::ExitCode::SUCCESS;
     }
-    if args.iter().any(|x| x == "--version") {
+    if args == ["--version"] {
         println!("{}", env!("CARGO_PKG_VERSION"));
         return std::process::ExitCode::SUCCESS;
     }
@@ -381,14 +423,22 @@ fn main() -> std::process::ExitCode {
         .unwrap_or_default();
     let mut check = None;
     let mut alias = None;
-    match parse(args).and_then(|o| {
-        id = o.id.clone();
-        check = o.check.clone();
-        if !o.repo.is_empty() {
-            alias = Some(o.repo.clone());
-        }
-        execute(&o)
-    }) {
+    let result = if matches!(
+        args[0].as_str(),
+        "repo" | "tool" | "check" | "change" | "doctor" | "setup"
+    ) {
+        author::run(&args)
+    } else {
+        parse(args).and_then(|o| {
+            id = o.id.clone();
+            check = o.check.clone();
+            if !o.repo.is_empty() {
+                alias = Some(o.repo.clone());
+            }
+            execute(&o)
+        })
+    };
+    match result {
         Ok(code) => code.into(),
         Err(Problem(code, msg)) => {
             let reason = msg
@@ -421,7 +471,8 @@ fn main() -> std::process::ExitCode {
                     reason,
                     "DIRTY_INPUT"
                         | "TIMEOUT"
-                        | "COLLECTOR_TIMEOUT"
+                        | "INVALID_RESULT"
+                        | "CHECK_INCONCLUSIVE"
                         | "OPEN_PIPE"
                         | "UNEXPECTED_EXIT"
                         | "LAUNCH_FAILED"

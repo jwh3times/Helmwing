@@ -87,6 +87,43 @@ impl Drop for Temporary {
         let _ = fs::remove_file(&self.0);
     }
 }
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Detail {
+    version: u8,
+    check: String,
+    status: String,
+    code: String,
+    pub expected: String,
+    pub observed: String,
+    pub action: String,
+}
+fn detail(data: &[u8], check: &str, status: &str) -> Option<Detail> {
+    if data.len() > 65536 {
+        return None;
+    }
+    let d: Detail = decode(
+        "result",
+        std::str::from_utf8(data).ok()?,
+        include_str!("../schemas/result.schema.json"),
+    )
+    .ok()?;
+    (d.check == check
+        && d.status == status
+        && [&d.code, &d.expected, &d.observed, &d.action]
+            .iter()
+            .all(|v| v.chars().count() <= 512 && safe(v) == v.as_str()))
+    .then_some(d)
+}
+#[test]
+fn result_authority() {
+    let input = include_bytes!("../examples/HW-042/result.json");
+    assert!(detail(input, "deny-self", "failed").is_some());
+    assert!(detail(input, "deny-self", "passed").is_none());
+    assert!(detail(input, "other", "failed").is_none());
+    assert!(detail(b"garbage", "other", "passed").is_none());
+    assert!(detail(&vec![0; 65537], "other", "passed").is_none());
+}
 fn run(
     p: &Project,
     s: &Snapshot,
@@ -94,6 +131,7 @@ fn run(
     lock: &File,
     dir: &str,
     logs: Option<usize>,
+    summary: &mut Option<Detail>,
 ) -> Result<Outcome> {
     let mut inputs = Map::new();
     for a in &c.inputs {
@@ -179,30 +217,29 @@ fn run(
             )?;
         }
     }
-    let mut reason = match status.code() {
-        Some(0) => "OK",
-        Some(1) => "ASSERTION_FAILED",
-        Some(75) if c.harness_revision == "approval-harness-v1" => {
-            return unknown("COLLECTOR_TIMEOUT");
-        }
-        _ => return unknown("UNEXPECTED_EXIT"),
-    };
-    if data.len() <= 65536
-        && c.harness_revision == "approval-harness-v1"
-        && let Some(label) = std::str::from_utf8(&data)
-            .ok()
-            .and_then(|x| x.trim().strip_prefix("HW1 "))
-        && CATALOG.get(label).is_some_and(|d| {
-            d["Check"] == c.id && d["Status"] == if status.success() { "passed" } else { "failed" }
-        })
-    {
-        reason = label
+    if c.harness_revision.starts_with("result-v1:") {
+        let state = match status.code() {
+            Some(0) => "passed",
+            Some(1) => "failed",
+            Some(75) => "inconclusive",
+            _ => return unknown("UNEXPECTED_EXIT"),
+        };
+        let Some(d) = detail(&data, &c.id, state) else {
+            return unknown("INVALID_RESULT");
+        };
+        let code = d.code.clone();
+        *summary = Some(d);
+        return Ok(match state {
+            "passed" => Outcome::Passed(code),
+            "failed" => Outcome::Failed(code),
+            _ => Outcome::Inconclusive("CHECK_INCONCLUSIVE".into()),
+        });
     }
-    Ok(if status.success() {
-        Outcome::Passed(reason.into())
-    } else {
-        Outcome::Failed(reason.into())
-    })
+    match status.code() {
+        Some(0) => Ok(Outcome::Passed("OK".into())),
+        Some(1) => Ok(Outcome::Failed("ASSERTION_FAILED".into())),
+        _ => unknown("UNEXPECTED_EXIT"),
+    }
 }
 fn selection(p: &Project, s: &Snapshot, l: &Ledger, o: &Options) -> Result<(Vec<String>, Value)> {
     let mut ids = vec![];
@@ -308,6 +345,7 @@ pub fn verify(
         let c = &p.ctx.checks[&id];
         let key = l.key(s, &id);
         l.attempts.push(Attempt {
+            detail: None,
             check: id.clone(),
             sequence: l.attempts.len() + 1,
             started: now(),
@@ -323,10 +361,21 @@ pub fn verify(
             phase: Phase::Running,
         });
         l.save(dir)?;
-        let mut outcome = run(p, s, c, lock, dir, o.capture.then_some(l.attempts.len()))?;
+        let mut summary = None;
+        let mut outcome = run(
+            p,
+            s,
+            c,
+            lock,
+            dir,
+            o.capture.then_some(l.attempts.len()),
+            &mut summary,
+        )?;
         let (fresh, post) = l.refresh(dir, &o.id)?;
         if post.intent != s.intent || key != l.key(&post, &id) || post.dirty.contains(&id) {
             outcome = Outcome::Inconclusive("INPUT_CHANGED".into())
+        } else {
+            l.attempts.last_mut().unwrap().detail = summary;
         }
         l.attempts.last_mut().unwrap().phase = Phase::Finished {
             ended: now(),

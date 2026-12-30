@@ -1,5 +1,7 @@
 # Domain model | What a decision means
 
+In E a human observation answers one private, issued request. A request binds a check epoch, confirmed intent, prompt and exact input tuples. Reissue invalidates the previous answer. Return questions use the immutable return ID plus a one-based item number. A local replacement records the resolution and replacement identity. See [ADR 0015](ADR/0015-Current-evidence.md).
+
 A change coordinates one intended behavior across repositories. A Git commit identifies code. A plan revision identifies the agreement about what to build. A verification attempt observes that agreement on a particular set of inputs. None of the three can substitute for another.
 
 ~~~mermaid

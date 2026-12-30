@@ -1,5 +1,7 @@
 # Specification and plan format v1
 
+In E, change new scaffolds one criterion and one task per alias. Use change draft to inspect coverage gaps. Each authoring operation advances the plan revision. Criterion, exclusion and resolution edits also advance the spec revision, rewriting the JSON fence and retaining surrounding prose with normalized line endings. Backups preserve prior bytes. The exact task contract entries “Review AGENTS.md” and “Review CLAUDE.md” select local instruction references for confirmation. See [Increment E](INCREMENT-E.md).
+
 Use [the complete example](examples/HW-042/HW-042.md) with [its reviewed plan input](examples/HW-042/plans/HW-042.json). JSON is the machine format. A Markdown wrapper keeps the human purpose, tradeoffs and scenarios readable in any repository.
 
 ## Parsing rules

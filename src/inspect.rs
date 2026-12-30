@@ -213,6 +213,7 @@ pub fn inspect(p: &Project) -> Result<Snapshot> {
             )
         })
         .collect();
+    let instructions = author::instructions(p, &repos)?;
     let intent = hash(&(
         coverage,
         physical(".")?,
@@ -220,6 +221,7 @@ pub fn inspect(p: &Project) -> Result<Snapshot> {
         &p.text,
         &p.plan_text,
         bases,
+        instructions,
     ));
     let mut keys = Map::new();
     let mut dirty = Set::new();

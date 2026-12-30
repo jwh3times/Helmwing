@@ -140,13 +140,19 @@ pub fn recovery(code: &str) -> &'static str {
         "CLEANUP_PENDING" | "CLEANUP_CHANGED" => {
             "Run cleanup with the original scope and review the new inventory before applying it."
         }
+        "STALE_REQUEST" | "REQUEST_USED" => {
+            "Issue a new request with request ID --check NAME and repeat the observation."
+        }
+        "INVALID_RESULT" => {
+            "Inspect the structured result format, check ID, status and exit code. Retry after correcting the harness."
+        }
         "PLAN_REQUIRED" | "REVISION" | "OPEN_ISSUES" => {
             "Review revisions and questions using plan, then confirm the corrected plan."
         }
         "TRUST_REQUIRED" => {
             "Preview the exact selection with verify --dry-run. Review it and grant fresh one-use consent."
         }
-        "CANCELLED" | "RUN_INTERRUPTED" | "TIMEOUT" | "COLLECTOR_TIMEOUT" | "OPEN_PIPE" => {
+        "CANCELLED" | "RUN_INTERRUPTED" | "TIMEOUT" | "CHECK_INCONCLUSIVE" | "OPEN_PIPE" => {
             "Inspect history and remaining processes. Resolve the interruption and preview verify --retry --dry-run."
         }
         "SUPERVISION_FAILED" => {
@@ -156,7 +162,7 @@ pub fn recovery(code: &str) -> &'static str {
             "Check the bound executable and permissions, then preview verification again."
         }
         "INPUT_CHANGED" | "DIRTY_INPUT" | "CANDIDATE" => {
-            "Inspect Git status. Commit or restore the expected inputs, refresh the handoff and retry."
+            "Inspect git status and git ls-files --eol. Review line endings and local changes before committing and refreshing the handoff."
         }
         "INVALID_EVIDENCE" => {
             "Select a full v1 JSON report from report --json. Check the file and its timestamp."

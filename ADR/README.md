@@ -1,5 +1,7 @@
 # Architecture decision records
 
+[0015 · Current evidence](0015-Current-evidence.md) and [0016 · Local adoption](0016-Local-adoption.md) describe the E prototype. Independent review remains open.
+
 [0014 · Recovery and consent](0014-Recovery-and-consent.md) describes the C implementation.
 
 [0013 · Rust](0013-Rust.md) is accepted. [0012 · Full Go and Rust comparison](0012-Dual-prototype.md) retains the original tradeoffs.

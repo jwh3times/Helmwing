@@ -170,6 +170,13 @@ pub fn display(full: &Value, o: &Options) -> Result<u8> {
         emit(m, true)
     } else {
         println!("{} · {}", m["decision"].as_str().unwrap(), o.id);
+        for c in m["commits"].as_array().unwrap() {
+            println!(
+                "  {:<20} {}",
+                c["alias"].as_str().unwrap(),
+                &c["candidate"].as_str().unwrap()[..12]
+            );
+        }
         for r in m["results"].as_array().unwrap() {
             println!(
                 "{:<14} {:<18} {}   {}",
@@ -177,7 +184,14 @@ pub fn display(full: &Value, o: &Options) -> Result<u8> {
                 r["check"].as_str().unwrap(),
                 r["owner"].as_str().unwrap(),
                 r["observed"].as_str().unwrap()
-            )
+            );
+            if r["status"] != "passed" {
+                println!(
+                    "  Expected  {}\n  Next      {}",
+                    r["expected"].as_str().unwrap(),
+                    r["nextAction"].as_str().unwrap()
+                );
+            }
         }
         for b in m["blockers"].as_array().unwrap() {
             println!("• {}", b.as_str().unwrap())
@@ -189,4 +203,97 @@ pub fn display(full: &Value, o: &Options) -> Result<u8> {
         "review-required" => 2,
         _ => 3,
     })
+}
+pub fn plan(info: &Value) {
+    println!(
+        "{}  spec {}  plan {}  {}",
+        info["changeId"].as_str().unwrap(),
+        info["specRevision"],
+        info["planRevision"],
+        if info["confirmed"] == true {
+            "confirmed"
+        } else {
+            "draft"
+        }
+    );
+    println!("{}", info["intent"]);
+    if let Some(old) = info.get("previous") {
+        println!(
+            "Changed since spec {} plan {}. Review complete previous and current content with --json.",
+            old["spec_revision"], old["revision"]
+        );
+        if let Some(Ok(prior)) = old["plan"].as_str().map(serde_json::from_str::<Value>) {
+            for (k, current) in [
+                ("scope", "scope"),
+                ("links", "checks"),
+                ("tasks", "tasks"),
+                ("openIssues", "questions"),
+            ] {
+                if prior[k] != info[current] {
+                    println!("  Updated {current}")
+                }
+            }
+        }
+    }
+    for c in info["criteria"].as_array().unwrap() {
+        println!("  {}  {}", c["id"], c["text"])
+    }
+    for row in info["scope"].as_array().unwrap() {
+        println!(
+            "  {}  {}  {}  {}",
+            row["alias"], row["mode"], row["owner"], row["reason"]
+        )
+    }
+    for (index, layer) in info["layers"].as_array().unwrap().iter().enumerate() {
+        println!("Stage {}  {layer}", index + 1);
+        for id in layer.as_array().unwrap() {
+            let t = info["tasks"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|t| t["id"] == *id)
+                .unwrap();
+            let v = &info["progress"][id.as_str().unwrap()];
+            println!(
+                "  {id}  {}  {}  {}  {}",
+                t["repo"], t["owner"], t["work"], t["criteria"]
+            );
+            println!("    {}  {}", v["state"], v["action"]);
+            if !t["contracts"].as_array().unwrap().is_empty() {
+                println!("    Contracts and instructions  {}", t["contracts"])
+            }
+            for question in v["questions"].as_array().unwrap() {
+                println!("    Question  {question}")
+            }
+        }
+    }
+    for check in info["checks"].as_array().unwrap() {
+        let row = info["evidence"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["check"] == check["check"])
+            .unwrap();
+        println!(
+            "  {}  {}  {}  inputs {}  {}",
+            check["check"],
+            if check["required"] == true {
+                "required"
+            } else {
+                "advisory"
+            },
+            check["criteria"],
+            row["inputs"],
+            row["status"]
+        );
+    }
+    for d in info["decisions"].as_array().unwrap() {
+        println!("Decision  {}  {}", d["text"], d["rationale"])
+    }
+    for x in info["exclusions"].as_array().unwrap() {
+        println!("Excluded  {x}")
+    }
+    for q in info["questions"].as_array().unwrap() {
+        println!("Open question  {q}")
+    }
 }

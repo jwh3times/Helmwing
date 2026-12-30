@@ -1,5 +1,9 @@
 # Contributor handoff v1
 
+E keeps packet and contributor return v1. Use the [independent contributor workflow](INCREMENT-E.md). File names in selected task contracts identify local instructions. The operator reviews them and resolves disagreements before confirmation. A content change revokes confirmation. No instruction content is automatically transmitted. A direct record preview includes a private returnTemplate. An exact imported replay is idempotent. After an open question, reissue the packet and use a direct record with explicit resolution notes. An imported replacement cannot close a question.
+
+Human observation imports are a separate [v2 contract](schemas/observation-v2.schema.json). Copy the response object from an issued request. Fill actor, UTC time, statement and outcome. Leave identity fields unchanged. Historical v1 observations cannot receive credit.
+
 Helmwing prepares context. In M0 the operator chooses a destination, opens a native tool or gives the packet to another engineer, inspects the changes and records a commit. The tool never starts an agent or sends a packet automatically.
 
 ## Outbound packet

@@ -1,5 +1,9 @@
 # Architecture | Local first, shared decisions
 
+## Increment E implementation
+
+[ADR 0016](ADR/0016-Local-adoption.md) describes the workspace lease and adoption boundary. The Rust library in src/lib.rs folds typed required evidence into criterion and change decisions, with explicit precedence and conservative unknown states. src/decision.rs establishes current inputs from the local ledger and generates the v1 report projection. The CLI, report and comparison paths share this evaluation. Keep provider authority outside this library. Transfer-specific observation descriptions now live in the fixture.
+
 Rust is the implementation for the CLI, evaluator and handoff lifecycle. [ADR 0013](ADR/0013-Rust.md) records that decision. The sections below include later M0 and hosted design targets.
 
 Proposed for M0–M5. The CLI is a modular application with a deterministic center. Deploy one process in M0. Use the same planner and evaluator in future service, CI and local deployments.

@@ -1,5 +1,24 @@
-Helmwing 0.4.0-d  |  Local multi-repository verification
+Helmwing 0.5.0-e  |  Local multi-repository verification
   helmwing init
+  helmwing setup                      Interactive registration in a new control directory
+  helmwing repo add|bind ALIAS PATH [BASE]
+  helmwing repo list | repo show ALIAS | repo remove ALIAS [--dry-run]
+  helmwing doctor
+  helmwing tool bind KEY ABSOLUTE-PATH
+  helmwing check add NAME CWD INPUTS TOOL REVISION -- [ARG ...]
+  helmwing check human NAME INPUTS PROMPT
+  helmwing change new ID OWNER INTENT CRITERION
+  helmwing change exclude ID TEXT
+  helmwing change criterion ID AC-N TEXT
+  helmwing change task ID ALIAS OWNER WORK CRITERIA PREREQUISITES
+  helmwing change scope ID ALIAS MODE OWNER REASON
+  helmwing change link ID CHECK required|advisory CRITERIA
+  helmwing change instruction ID ALIAS AGENTS.md|CLAUDE.md
+  helmwing change issue ID QUESTION
+  helmwing change resolve ID QUESTION DECISION RATIONALE
+  helmwing change draft ID
+  Lists use commas. Use - for no prerequisites. Authoring uses the current directory.
+  helmwing request ID --check HUMAN [--dry-run]
   helmwing preflight ID
   helmwing plan ID[.md] [--confirm]
   helmwing packet ID --repo ALIAS [--task ID] [--format markdown|json] [--dry-run | --out NEW-FILE]
@@ -12,7 +31,7 @@ Helmwing 0.4.0-d  |  Local multi-repository verification
   helmwing report ID [--repo ALIAS] [--format html|json] [--dry-run | --out NEW-FILE]
   helmwing history ID
   helmwing cleanup ID [--include-history] [--dry-run | --apply TOKEN]
-  Common options  --workspace DIR  --json  --non-interactive
+  Execution options  --workspace DIR  --json  --non-interactive
   Optional private --timings for plan, verify, status or report
 Preflight inspects setup without running checks or writing state. Exit 2 means fix setup.
 Status --against compares a full JSON export with live evidence. Mismatches exit 3.

@@ -1,6 +1,8 @@
-# Operator guide · 0.4.0-d
+# Operator guide · 0.5.0-e
 
 Use a disposable or trusted local workspace. The operator decides which commands can run and where a packet may be shared. Roots, actor labels, input arguments, free text and history can be sensitive. Store the coordination directory on a local filesystem with access limited to its owner.
+
+For new workspaces, see [Increment E registration, rehearsal, installation and rollback](INCREMENT-E.md). The transfer example below remains an independent synthetic exercise.
 
 ## Build a review by hand
 
@@ -46,7 +48,7 @@ Inspect each executable, argument, working directory, harness, environment and i
 Replace the quoted digest placeholder before executing. The seeded failure gives exit 1. The optional UX observation is absent in this manual path. To fix the fixture, change only its synthetic API checkout.
 
 ~~~powershell
-git -C ../transfers-api checkout --detach fixed
+git -c core.autocrlf=false -C ../transfers-api checkout --detach fixed
 & $hw status HW-042
 & $hw packet HW-042 --repo transfers-api
 & $hw record HW-042 --repo transfers-api --head HEAD --notes "Reviewed the separation rule."
@@ -80,12 +82,12 @@ Use `status ID --against FILE --json` on a complete UTF-8 JSON report up to 1 Mi
 - `packet` issues a new ID each time. Save the first output if you need to reuse it. Reissuing supersedes the task's active packet and invalidates dependent handoffs. For several tasks in one repo use `--task T2`. Include `--packet ID` in direct mode to guard against accepting a different current packet.
 - Use `record HW-042 --from FILE` to import a [return](samples/return.json). Copy the identity fields from the actual issued packet, including upstream order. Set a unique return ID, contributor, full current commit, notes, questions and UTC timestamp. The candidate must descend from or equal the issuance commit. A replacement following rewritten history requires a reviewed base and fresh handoff. Duplicate identical file submissions are idempotent while current. Conflicting IDs fail.
 - Direct entry accepts `--question "Who owns retries?"`. Inspect questions and the receipt in private plan output. To clarify without changing policy, reissue and attach an answered return. Provide `--notes` with the answer and responsible owner. A change to intent requires editing the spec and rationale, increasing both revisions and updating plan.specRevision. Review and confirm, issue all packets again, collect new returns and reverify.
-- `record HW-042 --observation FILE` accepts a [human observation](samples/observation.json). Use the current workspace, plan revision, linked human check, UTC time ending in Z, actor, statement, outcome and exact clean base/candidate tuples for every declared input. Criteria come from the confirmed check link. Observations cannot be filed against an automated check. All labels are operator assertions. No identity provider verifies them.
+- `record HW-042 --observation FILE` accepts a [v2 human observation](examples/HW-042/observation-v2.json). First run `request HW-042 --check ux-review --json`. Use its response object and populate the four listed fields. A new request withdraws prior credit, including on the same commits. The sample ID is illustrative. Use the current workspace, plan revision, linked human check, UTC time ending in Z, actor, statement, outcome and exact clean base/candidate tuples for every declared input. Criteria come from the confirmed check link. Observations cannot be filed against an automated check. All labels are operator assertions. No identity provider verifies them.
 - `--dry-run` on record validates and previews without attaching a return. It can still detect input drift. `--repo` on status or report limits evidence rows. The decision, blockers and revision set remain global. Use the full JSON export for archival review. Output files must be new. Discard any output from a command that failed.
 
 ## Personal workspace and recovery
 
-Run `helmwing init` in a separate empty control directory. Edit the generated manifest and private bindings. Supply the spec and plan using the [examples](examples/HW-042/HW-042.md) and [workspace guide](WORKSPACE-FORMAT.md). Repeat init to validate Git roots. List every participating repo, select change, verify-only or excluded, and assign an owner and reason. Excluded roots still need valid local bindings. Define real test adapters before consenting. Never reuse example commits, synthetic observations or demo tokens as evidence.
+Run `helmwing init` in a separate empty control directory. Use repo add and tool bind, then check add and doctor. Author the initial plan with change new. Supply the spec and plan using the [examples](examples/HW-042/HW-042.md) and [workspace guide](WORKSPACE-FORMAT.md). Repeat init to validate Git roots. List every participating repo, select change, verify-only or excluded, and assign an owner and reason. Excluded roots still need valid local bindings. Define real test adapters before consenting. Never reuse example commits, synthetic observations or demo tokens as evidence.
 
 `status` and `verify` return 0 when ready for review, 1 for a mandatory failure, 2 for incomplete work and 3 for invalid or unconfirmed input. Operational failures return 4. Consult JSON stderr and recheck status. For a busy lock wait for the writer. An interrupted check is inconclusive. Inspect processes, clean inputs and explicitly retry. For corrupt state stop work, retain a private copy for diagnosis and restore a complete trusted backup or create a fresh control directory and reverify. Do not discard a failed attempt to recover a prior pass.
 

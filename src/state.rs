@@ -99,6 +99,8 @@ pub enum Phase {
 }
 #[derive(Serialize, Deserialize)]
 pub struct Attempt {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detail: Option<runner::Detail>,
     pub check: String,
     pub sequence: usize,
     pub started: String,

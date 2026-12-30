@@ -62,6 +62,7 @@ class Session:
     def manual(self,outcome='passed'):
         from datetime import datetime, timezone
         v=json.loads((ROOT/'examples/HW-042/observation.json').read_text())
+        v.update(json.loads(self.call('request','--check','ux-review','--json'))['response'])
         v.update(actor='Simulated reviewer',planRevision=self.plan()['planRevision'],outcome=outcome,
                  time=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
         v['inputs']=[r for r in json.loads(self.call('report','--json'))['commits'] if r['alias']=='accounting-web']
@@ -99,7 +100,7 @@ def rehearse_recovery(s):
     s.status(0)
     s.save('resumed')
     history=json.loads(s.call('history','--json'))
-    if [r['reason'] for r in history['attempts'][-2:]]!=['COLLECTOR_TIMEOUT','ONCE']:
+    if [r['reason'] for r in history['attempts'][-2:]]!=['CHECK_INCONCLUSIVE','ONCE']:
         raise RuntimeError('Unexpected recovery history')
     (s.root/'history.json').write_text(json.dumps(history,indent=2),encoding='utf8')
     clean=json.loads(s.call('cleanup','--json'))
@@ -109,7 +110,13 @@ def rehearse_recovery(s):
     s.status(0)
     print('Simulated collector timeout. One authorized retry restored readiness. Temporary logs and timing data removed.')
 
+def configure_output():
+    # Redirected Windows output can default to an encoding that cannot name the lab.
+    if not sys.stdout.isatty() and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
 def demo(path):
+    configure_output()
     s=Session(path,True)
     print('Created',s.cwd,flush=True)
     setup=json.loads(s.call('preflight','--json'))

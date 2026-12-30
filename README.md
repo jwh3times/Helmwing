@@ -1,10 +1,14 @@
-# Helmwing · Increment D
+# Helmwing · Increment E
 
-**Rust CLI 0.4.0-d · December 29, 2026 · local MVP prototype**
+**Rust CLI 0.5.0-e · December 29, 2026 · local MVP prototype**
 
 Helmwing links one specification to work in several Git repositories. The question in this build is whether a requester who also has approval rights can approve their own transfer. Four local suites pass even when the API permits the forbidden action. The shared check reveals the failure. The report identifies Payments as the owner and shows the correction to make.
 
-**Pilot status · Hold expansion.** [Increment D](INCREMENT-D.md) adds local workspace checks, saved report comparison and validation of Linux and Windows qualification evidence. Independent handoff, native operator review and the four-week field pilot remain open.
+**Field rollout paused.** A stale mandatory human response could restore readiness in D. E requires a current review request. Independent reproduction, both native qualifications, unaided handoff and the section 13 field study remain open. The [recorded D decision](validation/decision.json) is historical.
+
+## Try Increment E
+
+[Register two existing repositories, author a plan and rehearse a shipping mismatch](INCREMENT-E.md). Use a new sibling directory after building. Run `py -3 -B tools/rehearse.py ..\shipping-lab --setup-only` on Windows or `python3 -B tools/rehearse.py ../shipping-lab --setup-only` on Linux. Omit the final flag in a different new directory for a worked example. Both exercises use synthetic local repositories. No real agent is invoked.
 
 ## Build and run the demo
 
@@ -72,7 +76,7 @@ After cloning the repository, open `brand/index.html` in a browser to explore th
 - [Rust decision](ADR/0013-Rust.md) supersedes the earlier Go recommendation. The [dependency policy](DEPENDENCIES.md) explains the lock, offline source inventory, checks, updates and signature.
 - [Product requirements](Helmwing-PRD.md), [MVP specification](MVP-SPEC.md), [backlog](Helmwing-MVP-Backlog.csv), [architecture](ARCHITECTURE.md), [agent contract](AGENT-CONTRACT.md) and [pilot](validation/PILOT.md) preserve the longer-term product plan.
 
-After building, the Linux binary is under `bin/linux-amd64`. The Windows executable is under `bin/windows-amd64`. The older C archive and its test signature apply only to that release. Build D on each target before running the pilot. Use fresh private state for a pilot. The [independent handoff](validation/HANDOFF.md) and [pilot worksheet](validation/pilot-template.csv) are included.
+After building, the Linux binary is under `bin/linux-amd64`. The Windows executable is under `bin/windows-amd64`. The older C archive and its test signature apply only to that release. Build E on each target before running the pilot. Use fresh private state for a pilot. The [independent handoff](validation/HANDOFF.md) and [pilot worksheet](validation/pilot-template.csv) are included.
 
 ## Build and test from source
 
@@ -104,4 +108,4 @@ python3 -B tools/pilot.py validation/pilot-template.csv validation/study-templat
 python3 -B tools/pilot.py ../cases.csv ../study.json ../helmwing-linux-results ../helmwing-windows-results
 ~~~
 
-See [the pilot runbook](validation/PILOT.md) for required evidence and the distinction between automated qualification and a field trial. The [current decision](validation/decision.json) remains on hold.
+See [the pilot runbook](validation/PILOT.md) for required evidence and the distinction between automated qualification and a field trial. The [D decision](validation/decision.json) remains on hold.

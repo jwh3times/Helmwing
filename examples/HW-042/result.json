@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "check": "deny-self",
+  "status": "failed",
+  "code": "SELF_ALLOWED",
+  "expected": "Reject self-approval",
+  "observed": "HTTP 200",
+  "action": "Reject the requester before approving"
+}

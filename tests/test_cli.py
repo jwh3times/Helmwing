@@ -32,7 +32,7 @@ class CLI(unittest.TestCase):
     def adapt(self,code,timeout=6):
         ws=read(self.workspace)
         c=next(x for x in ws['checks'] if x['id']=='deny-self')
-        c.update(args=['-I','-c',code],timeoutSeconds=timeout)
+        c.update(harnessRevision='exit-only',args=['-I','-c',code],timeoutSeconds=timeout)
         write(self.workspace,ws)
     def test_end_to_end(self):
         s=self.s

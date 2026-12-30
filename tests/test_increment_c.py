@@ -16,7 +16,7 @@ class IncrementC(unittest.TestCase):
         s.complete()
     def adapt(self,name,code):
         spec=json.loads(self.ws.read_bytes())
-        next(x for x in spec['checks'] if x['id']==name).update(args=['-I','-c',code])
+        next(x for x in spec['checks'] if x['id']==name).update(harnessRevision='exit-only',args=['-I','-c',code])
         write(self.ws,spec)
     def reject(self,code,exitcode,*args):
         p=subprocess.run(self.s.cmd(*args),capture_output=True,cwd=self.s.cwd,stdin=subprocess.DEVNULL,timeout=45)

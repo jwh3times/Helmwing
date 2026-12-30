@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "check": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "inconclusive"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z_]{0,30}$"
+    },
+    "expected": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 512
+    },
+    "observed": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 512
+    },
+    "action": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 512
+    }
+  },
+  "required": [
+    "version",
+    "check",
+    "status",
+    "code",
+    "expected",
+    "observed",
+    "action"
+  ],
+  "additionalProperties": false
+}

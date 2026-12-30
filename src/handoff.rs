@@ -18,18 +18,58 @@ message!(Input {
     base: String,
     candidate: String
 });
-message!(Observation{version:u8,workspace_id:String,change_id:String,plan_revision:u64,check:String,actor:String,time:String,statement:String,outcome:String,inputs:Vec<Input>});
+#[derive(Serialize, Deserialize, Clone, PartialEq, Debug)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Observation {
+    pub version: u8,
+    pub workspace_id: String,
+    pub change_id: String,
+    pub plan_revision: u64,
+    pub check: String,
+    pub actor: String,
+    pub time: String,
+    pub statement: String,
+    pub outcome: String,
+    pub inputs: Vec<Input>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+}
+#[derive(Serialize, Deserialize)]
+struct Request {
+    key: String,
+    id: String,
+    at: String,
+}
 #[derive(Serialize, Deserialize)]
 struct Issued {
     body: Value,
     context: String,
     at: String,
 }
+#[derive(Serialize, Deserialize)]
+struct Resolution {
+    question_ids: Vec<String>,
+    replacement: String,
+    operator: String,
+    answer: String,
+    time: String,
+}
+fn question_ids(r: &Returned) -> Vec<String> {
+    r.questions
+        .iter()
+        .enumerate()
+        .map(|(i, _)| format!("{}#{}", r.return_id, i + 1))
+        .collect()
+}
 #[derive(Default, Serialize, Deserialize)]
 pub struct Book {
     packets: Vec<Issued>,
     returns: Vec<(usize, Returned)>,
     pub observations: Vec<(String, Observation)>,
+    #[serde(default, skip_serializing_if = "Map::is_empty")]
+    requests: Map<Request>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    resolutions: Vec<Resolution>,
 }
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -42,6 +82,7 @@ pub struct Progress {
     receipt: Option<Returned>,
     waiting_for: Vec<String>,
     questions: Vec<String>,
+    question_ids: Vec<String>,
     #[serde(skip)]
     context: String,
 }
@@ -117,6 +158,7 @@ pub fn progress(p: &Project, s: &Snapshot, l: &Ledger) -> Map<Progress> {
                 return_id: receipt.map(|(_, x)| x.return_id.clone()),
                 waiting_for,
                 questions,
+                question_ids: receipt.map(|(_, x)| question_ids(x)).unwrap_or_default(),
                 context,
             },
         );
@@ -287,12 +329,69 @@ fn issue(
     }
     Ok(0)
 }
+pub fn request(o: &Options, p: &Project, s: &Snapshot, l: &mut Ledger, dir: &str) -> Result<u8> {
+    ensure!(
+        l.current == s.intent,
+        "PLAN_REQUIRED confirm the reviewed plan"
+    );
+    let id = o
+        .check
+        .as_ref()
+        .ok_or_else(|| invalid("request requires --check"))?;
+    let (aliases, prompt) = p
+        .ctx
+        .human(id)
+        .ok_or_else(|| invalid("HUMAN_ONLY select a human check"))?;
+    let link = p
+        .plan
+        .links
+        .iter()
+        .find(|x| x.check == *id)
+        .ok_or_else(|| invalid("unknown linked check"))?;
+    ensure!(!s.dirty.contains(id), "DIRTY_INPUT {id}");
+    let inputs: Vec<_> = aliases
+        .iter()
+        .map(|a| Input {
+            alias: a.clone(),
+            base: s.repos[a].base.clone(),
+            candidate: s.repos[a].head.clone(),
+        })
+        .collect();
+    let at = now();
+    // Starting a new review retires the previous answer even on identical commits.
+    if !o.dry {
+        *l.epoch.get_mut(id).unwrap() += 1;
+    }
+    let key = l.key(s, id);
+    let request_id = if o.dry {
+        "PREVIEW".into()
+    } else {
+        format!("Q-{}", hash(&(&key, &at, l.generation)))
+    };
+    let body = json!({"version":2,"workspaceId":p.ctx.w.workspace_id,"changeId":o.id,"planRevision":p.plan.revision,"check":id,"inputs":inputs,"requestId":request_id});
+    if !o.dry {
+        l.book.requests.insert(
+            id.clone(),
+            Request {
+                key,
+                id: request_id,
+                at: at.clone(),
+            },
+        );
+        l.save(dir)?;
+    }
+    emit(
+        &json!({"prompt":prompt,"criteria":link.criteria,"issuedAt":at,"response":body,"addFields":["actor","time","statement","outcome"]}),
+        o.json,
+    );
+    Ok(0)
+}
 fn observe(o: &Options, p: &Project, s: &Snapshot, l: &mut Ledger, dir: &str) -> Result<u8> {
     let path = &o.observation;
     let x: Observation = decode(
         path,
         &read(path)?,
-        include_str!("../schemas/observation.schema.json"),
+        include_str!("../schemas/observation-v2.schema.json"),
     )?;
     time_ok(&x.time)?;
     let id = &x.check;
@@ -319,11 +418,34 @@ fn observe(o: &Options, p: &Project, s: &Snapshot, l: &mut Ledger, dir: &str) ->
         "OBSERVATION_INPUT {id} supply exact clean inputs"
     );
     let key = l.key(s, id);
+    let request = l
+        .book
+        .requests
+        .get(id)
+        .ok_or_else(|| invalid("STALE_REQUEST issue a new review request"))?;
+    ensure!(
+        request.key == key && x.request_id.as_ref() == Some(&request.id),
+        "STALE_REQUEST {id} issue a fresh request"
+    );
+    // Review clients may only record whole UTC seconds.
+    let seconds = |v: &str| {
+        OffsetDateTime::parse(v, &Rfc3339)
+            .map(|t| t.unix_timestamp())
+            .map_err(|_| invalid("INVALID_TIME use UTC"))
+    };
+    ensure!(
+        seconds(&x.time)? >= seconds(&request.at)?,
+        "STALE_REQUEST answer predates request"
+    );
     let duplicate = l
         .book
         .observations
         .iter()
         .any(|(k, v)| k == &key && v == &x);
+    ensure!(
+        duplicate || !l.book.observations.iter().any(|(k, _)| k == &key),
+        "REQUEST_USED issue a new request to replace an answer"
+    );
     let receipt = json!({"source":"human","check":id,"preview":o.dry,"duplicate":duplicate,"inputs":x.inputs});
     if !o.dry && !duplicate {
         l.book.observations.push((key, x));
@@ -400,7 +522,19 @@ pub fn handle(o: &Options, p: &Project, s: &Snapshot, dir: &str, l: &mut Ledger)
         .find(|i| i.body["packetId"] == *packet)
         .unwrap()
         .body;
+    let prior = l
+        .book
+        .returns
+        .iter()
+        .rev()
+        .find(|(_, r)| r.task_id == t.id)
+        .map(|(_, r)| r)
+        .filter(|r| !r.questions.is_empty());
     let x = if let Some(x) = file.clone() {
+        ensure!(
+            prior.is_none_or(|r| *r == x),
+            "RESOLUTION_REQUIRED resolve the question locally with --head HEAD and --notes"
+        );
         x
     } else {
         ensure!(
@@ -412,13 +546,7 @@ pub fn handle(o: &Options, p: &Project, s: &Snapshot, dir: &str, l: &mut Ledger)
             "OBSOLETE_PACKET {}",
             t.id
         );
-        if l.book
-            .returns
-            .iter()
-            .rev()
-            .find(|(_, x)| x.task_id == t.id)
-            .is_some_and(|(_, x)| !x.questions.is_empty())
-        {
+        if prior.is_some() {
             ensure!(
                 !o.notes.trim().is_empty(),
                 "RESOLUTION_REQUIRED {} provide --notes explaining the answer",
@@ -470,8 +598,20 @@ pub fn handle(o: &Options, p: &Project, s: &Snapshot, dir: &str, l: &mut Ledger)
             t.id
         );
     }
-    let receipt = json!({"taskId":t.id,"packetId":packet,"returnId":x.return_id,"candidate":x.candidate,"duplicate":old.is_some(),"preview":o.dry,"questions":x.questions,"verified":false});
+    let mut receipt = json!({"taskId":t.id,"packetId":packet,"returnId":x.return_id,"candidate":x.candidate,"duplicate":old.is_some(),"preview":o.dry,"questions":x.questions,"verified":false});
+    if o.dry {
+        receipt["returnTemplate"] = json!(&x);
+    }
     if old.is_none() && !o.dry {
+        if let Some(r) = prior {
+            l.book.resolutions.push(Resolution {
+                question_ids: question_ids(r),
+                replacement: x.return_id.clone(),
+                operator: l.confirmations.last().unwrap().actor.clone(),
+                answer: x.notes.clone(),
+                time: x.time.clone(),
+            });
+        }
         l.book.returns.push((epoch(l, a), x));
         l.save(dir)?;
     }

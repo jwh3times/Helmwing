@@ -44,7 +44,7 @@ def source_digest():
             "demo.py",
         )
     ]
-    for folder in ("src", "tools", "tests", "fixture", "schemas", "examples/HW-042"):
+    for folder in ("src", "tools", "tests", "fixture", "schemas", "examples/HW-042", "examples/shipping"):
         files.extend(
             f
             for f in (ROOT / folder).rglob("*")

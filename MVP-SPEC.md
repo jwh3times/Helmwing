@@ -1,8 +1,8 @@
 # M0 implementation specification
 
-Rust is selected under [ADR 0013](ADR/0013-Rust.md). See [Increment D](INCREMENT-D.md) for delivered behavior and open validation gates.
+Rust is selected under [ADR 0013](ADR/0013-Rust.md). See [Increment E](INCREMENT-E.md) for delivered behavior and open validation gates.
 
-The release serves one local operator coordinating 2–8 Git repositories. Support Windows x64 and Linux x64. No hosted identity, model call, automatic repository discovery, background daemon or implicit publication. The tables describe the complete M0 target. The current Rust CLI implements init, preflight, plan, packet, record, verify, status, report, history and cleanup. See [operator commands](OPERATIONS.md) for one-run consent and the executable fixture. Current qualification results and open gates are in [validation](validation/RESULTS.md).
+The release serves one local operator coordinating 2–8 Git repositories. Support Windows x64 and Linux x64. No hosted identity, model call, automatic repository discovery, background daemon or implicit publication. The tables describe the complete M0 target. The current Rust CLI implements init, setup, repo, tool, check, doctor, change, request, preflight, plan, packet, record, verify, status, report, history and cleanup. See [operator commands](OPERATIONS.md) for one-run consent and the executable fixture. Current qualification results and open gates are in [validation](validation/RESULTS.md).
 
 ## Implement in dependency order
 
@@ -12,6 +12,7 @@ The release serves one local operator coordinating 2–8 Git repositories. Suppo
 | B | B01–B06 | Four repositories, handoffs, changed intent and evidence across tools. | Two contributors complete HW-042. A superseded return is rejected. |
 | C | C01–C05 | Recovery, noninteractive operation, OS qualification and a real pilot. | Acceptance suite passes and section 13 of the PRD governs further work. |
 | D | D01–D03 | Local setup inspection, evidence comparison and two-platform pilot validation. | Rehearse the full [D walkthrough](INCREMENT-D.md) and show that missing field or platform evidence prevents expansion. |
+| E | E01–E07 | Register existing checkouts, draft a change, request current observations and run generic checks. | Rehearse a different domain and independently verify safety before the original pilot. |
 
 D supplies tooling for C04 and C05. Independent acceptance is still required.
 
@@ -46,6 +47,7 @@ Repeat handoff and record for all change tasks in prerequisite order. If a repos
 | preflight | Inspect configuration, private state, local tools and Git inputs. Show actionable findings. | Run configured commands, confirm work or award readiness. |
 | plan | Present scope, task layers, evidence gaps, decisions and a diff against last confirmation. With --confirm validate and persist actor, revision and input fingerprints. | Execute checks, auto-accept suggestions or trust commands. |
 | packet | Emit the active task as JSON or Markdown. Default Markdown. Require current prerequisites. | Read arbitrary agent memory or transmit the packet. |
+| request | Issue a v2 human review on clean, confirmed inputs. A new issue retires credit. | Grant credit from preview or a superseded answer. |
 | record | Attach a return or --observation FILE to the current plan. Reject dirty, missing, contradictory or stale identities. | Treat completion prose as a test result. |
 | verify | Default to all automated checks. --check selects one. --retry selects missing, stale and inconclusive checks. --dry-run lists inputs and trust gaps without starting attempts. | Give a subset a separate overall pass. A known failure requires an explicit rerun. |
 | status | Recalculate against current heads without rewriting prior records. Persist detected invalidation and interruption events. Include unresolved scope and questions. With --against compare the complete export with the current projection. | Reuse a cached positive decision blindly. |

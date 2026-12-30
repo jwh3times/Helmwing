@@ -33,7 +33,7 @@ def create(root,full=False):
         dest.mkdir()
         git(dest,'init','-q','--template=','-b','main')
         file = {'transfers-api':'api.py','accounting-web':'web.py','shared-contracts':'contracts.py','audit-events':'events.py'}[x['alias']]
-        for f in [file,'check.py']:
+        for f in [file,'check.py','observations.json']:
             (dest/f).write_bytes((HERE/f).read_bytes().replace(b'\r\n',b'\n'))
         git(dest,'add','.')
         git(dest,'commit','-qm','Initial local behavior')
@@ -51,6 +51,7 @@ def create(root,full=False):
         if c['kind']=='human': continue
         c['inputs']=[a for a in c['inputs'] if a in repos]
         c['cwd']='transfers-api' if len(c['inputs'])>1 and full else c['inputs'][0]
+        c['harnessRevision']='result-v1:approval-1'
         c['args']=['-I','-B','check.py',c['id']]
     plan['links']=[l for l in plan['links'] if l['check'] in checks]
     plan['scope']=[s for s in plan['scope'] if s['alias'] in repos]

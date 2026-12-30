@@ -5,11 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from demo import BINARY, prepare
+from demo import BINARY, prepare, configure_output
 from tools.evidence import LIMITS, manifest, timing, validate_bundle, parse, version, source_digest
 
 
 def main():
+    configure_output()
     parser = argparse.ArgumentParser()
     parser.add_argument("destination", type=Path)
     parser.add_argument(

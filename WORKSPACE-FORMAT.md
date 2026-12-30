@@ -1,5 +1,9 @@
 # Workspace format v1
 
+E authoring begins with empty repository, check, root and tool arrays. The CLI permits these draft counts during registration. The published execution schemas still require a complete workspace. Use [the registration guide](INCREMENT-E.md) to reach a valid configuration. Keep .local/backups and writer locks private. A backup is taken on replacement. An interrupted multi-file edit can require restoring a consistent pair manually. Inspect and back up before migration.
+
+Use a harnessRevision beginning with result-v1: followed by a nonempty revision to request the strict [structured result](schemas/result.schema.json). Ordinary check revisions retain exit-only behavior. The result-v namespace is reserved.
+
 A workspace is a coordination directory. Keep it separate from all participating repositories. The checked-in manifest describes intent and possible commands. The machine-local profile identifies physical code and consent.
 
 | Path relative to root | Purpose | Sharing |

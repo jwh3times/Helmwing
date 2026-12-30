@@ -1,5 +1,11 @@
 # Verification model | Decision contract v1
 
+## E evidence adapters
+
+An exit-only checker supplies 0 for pass or 1 for an assertion failure. An adapter with a result-v1: revision emits one UTF-8 [result object](schemas/result.schema.json) on stdout, at most 65,536 bytes. The check ID and status must agree with the invocation and exit 0, 1 or 75 respectively for passed, failed or inconclusive. Required public summary fields are limited to 512 characters and screened for sensitive patterns. Malformed output, contradictory identities, oversized messages and unexpected exits are inconclusive. The reason code for an operational inconclusive result is CHECK_INCONCLUSIVE. Report text comes from the screened summary. Review the adapter and inspect exports before sharing. The operator controls trust and the plan controls coverage.
+
+The [human review request](ADR/0015-Current-evidence.md) is single-answer and context-bound. Reissuing advances the check epoch even with identical inputs. A superseded or pre-request observation earns no evidence credit.
+
 A ready decision means the declared mandatory checks passed on the currently reviewed inputs. It says nothing about missing requirements, untested code, approval, merge or deployment. Use one evaluator for CLI, report and future hosted calls.
 
 A dirty tree observed by status or verification advances the affected check epoch. An interrupted writer leaves Running in the private ledger and the next read presents it as inconclusive. Observations can update invalidation metadata on reads. B records human observations separately. Every change task needs a current question-free return. Reissuing a packet revokes its return and dependent handoffs. A check definition changing between human and automated, or changing its input aliases, requires reconfirmation.

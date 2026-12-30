@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "workspaceId": "accounting",
+  "changeId": "HW-042",
+  "planRevision": 1,
+  "check": "ux-review",
+  "actor": "Web reviewer",
+  "time": "2026-12-28T14:01:00Z",
+  "statement": "Requester saw no approval action.",
+  "outcome": "passed",
+  "inputs": [
+    {
+      "alias": "accounting-web",
+      "base": "3333333333333333333333333333333333333333",
+      "candidate": "7777777777777777777777777777777777777777"
+    }
+  ],
+  "requestId": "Q-0000000000000000000000000000000000000000000000000000000000000000"
+}

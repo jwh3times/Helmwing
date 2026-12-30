@@ -2,8 +2,6 @@ use crate::*;
 use regex_lite::Regex;
 use std::sync::LazyLock;
 
-pub static CATALOG: LazyLock<Value> =
-    LazyLock::new(|| serde_json::from_str(include_str!("../fixture/observations.json")).unwrap());
 static PRIVATE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)([/\\]|[\x00-\x1f]|secret|token|bearer|password|api[ _-]?key|credential|private key|ghp_|sk-|@|[a-z0-9_=-]{32,})").unwrap()
 });
@@ -80,29 +78,14 @@ pub fn latest<'a>(l: &'a Ledger, s: &Snapshot, id: &str) -> (Evidence<'a>, usize
     };
     (state, a.sequence)
 }
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Clone, Copy)]
-#[serde(rename_all = "kebab-case")]
-enum Decision {
-    ReadyForReview,
-    ReviewRequired,
-    Blocked,
-    PlanRequired,
-}
-fn contribution(e: &Evidence, required: bool) -> Decision {
-    match (required, e) {
-        (false, _) | (_, Evidence::Passed(_)) => Decision::ReadyForReview,
-        (true, Evidence::Failed(_)) => Decision::Blocked,
-        (true, _) => Decision::ReviewRequired,
-    }
-}
+use helmwing::{Decision, State};
 pub fn evaluate(p: &Project, s: &Snapshot, l: &Ledger, stamp: &str) -> Value {
-    let mut decision = Decision::ReadyForReview;
+    let mut evidence = Vec::new();
     let mut blockers = vec![];
     let mut commits = vec![];
     let mut results = vec![];
     let confirmed = l.current == s.intent && p.plan.open_issues.is_empty();
     if !confirmed {
-        decision = Decision::PlanRequired;
         blockers.push("Resolve questions and confirm the current plan.".into())
     }
     for a in &p.ctx.w.repositories {
@@ -115,19 +98,16 @@ pub fn evaluate(p: &Project, s: &Snapshot, l: &Ledger, stamp: &str) -> Value {
             blockers.push(format!(
                 "{a} has uncommitted changes. Commit or clean it first."
             ));
-            decision = decision.max(Decision::ReviewRequired)
         }
     }
     for (a, scope) in &p.scope {
         if scope.mode == Mode::VerifyOnly && s.repos[a].base != s.repos[a].head {
             blockers.push(format!("{a} · verify-only · restore baseline"));
-            decision = decision.max(Decision::ReviewRequired);
         }
     }
     if confirmed {
         for (id, item) in handoff::progress(p, s, l) {
             if item.state != "returned" {
-                decision = decision.max(Decision::ReviewRequired);
                 blockers.push(format!(
                     "{} · {} · {} · {}",
                     safe(&id),
@@ -155,6 +135,7 @@ pub fn evaluate(p: &Project, s: &Snapshot, l: &Ledger, stamp: &str) -> Value {
         .iter()
         .map(|a| (a.id.clone(), safe(&a.text)))
         .collect();
+    let pending_work = !blockers.is_empty();
     for link in &p.plan.links {
         let id = &link.check;
         if let Some((aliases, prompt)) = p.ctx.human(id) {
@@ -169,7 +150,11 @@ pub fn evaluate(p: &Project, s: &Snapshot, l: &Ledger, stamp: &str) -> Value {
             let (status, observed, n) = match entry {
                 None => ("missing", "No human observation recorded.".into(), 0),
                 Some((i, (key, v)))
-                    if confirmed && *key == l.key(s, id) && !s.dirty.contains(id) =>
+                    if confirmed
+                        && v.version == 2
+                        && v.request_id.is_some()
+                        && *key == l.key(s, id)
+                        && !s.dirty.contains(id) =>
                 {
                     (
                         v.outcome.as_str(),
@@ -184,12 +169,14 @@ pub fn evaluate(p: &Project, s: &Snapshot, l: &Ledger, stamp: &str) -> Value {
                 }
                 Some((i, _)) => ("stale", "Earlier self-report is stale.".into(), i + 1),
             };
-            if link.required && status != "passed" {
-                decision = decision.max(if status == "failed" {
-                    Decision::Blocked
-                } else {
-                    Decision::ReviewRequired
-                });
+            let state = State::parse(status);
+            evidence.push(helmwing::Evidence {
+                check: id,
+                state,
+                required: link.required,
+                criteria: &link.criteria,
+            });
+            if state.decision(link.required) != Decision::ReadyForReview {
                 blockers.push(format!(
                     "{} · {id} · {status} · {owner}",
                     link.criteria.join(", ")
@@ -204,52 +191,60 @@ pub fn evaluate(p: &Project, s: &Snapshot, l: &Ledger, stamp: &str) -> Value {
             e = Evidence::Stale
         }
         let owner = safe(&p.scope[&c.cwd].owner);
-        let (status, reason, mut observed, mut action) = e.describe();
+        let (status, _, mut observed, mut action) = e.describe();
         let mut expected = link
             .criteria
             .iter()
             .map(|a| text[a])
             .collect::<Vec<_>>()
             .join(" ");
-        if let Some(d) = CATALOG
-            .get(reason)
-            .filter(|d| d["Status"] == status && d["Check"] == *id)
+        if status != "stale"
+            && let Some(d) = n
+                .checked_sub(1)
+                .and_then(|i| l.attempts.get(i))
+                .and_then(|a| a.detail.as_ref())
         {
-            observed = d["Observed"].as_str().unwrap().into();
-            if let Some(x) = d["Expected"].as_str() {
-                expected = x.into()
-            }
-            if let Some(x) = d["Action"].as_str() {
-                action = x
-            }
+            observed = safe(&d.observed).into();
+            expected = safe(&d.expected).into();
+            action = safe(&d.action);
         }
-        let verdict = contribution(&e, link.required);
+        let state = State::parse(status);
+        evidence.push(helmwing::Evidence {
+            check: id,
+            state,
+            required: link.required,
+            criteria: &link.criteria,
+        });
+        let verdict = state.decision(link.required);
         if verdict != Decision::ReadyForReview {
             blockers.push(format!(
                 "{} · {id} · {status} · {owner}",
                 link.criteria.join(", ")
             ))
         }
-        decision = decision.max(verdict);
         results.push(json!({"check":id,"owner":owner,"expected":expected,"observed":observed,"required":link.required,"nextAction":action,"inputs":c.inputs,"source":if n==0{"none"}else{"runner"},"criteria":link.criteria,"sequence":n,"status":status}));
     }
+    let decision = helmwing::evaluate(
+        confirmed,
+        pending_work,
+        p.spec.criteria.iter().map(|c| c.id.as_str()),
+        &evidence,
+    )
+    .decision;
     json!({"version":1,"workspaceId":p.ctx.w.workspace_id,"changeId":p.spec.change_id,"specRevision":p.spec.revision,"planRevision":p.plan.revision,"time":stamp,"decision":decision,"snapshotId":format!("C-{}",&hash(&(&p.ctx.w.workspace_id,&p.spec.change_id,p.spec.revision,p.plan.revision,&criteria,&deps,&commits,&results,&blockers,decision))[..16]),"criteria":criteria,"dependencies":deps,"commits":commits,"results":results,"blockers":blockers,"freshnessNotice":"Snapshot only. Recheck status against current commits before review. Verification grants no approval to merge or deploy."})
 }
 pub fn criterion_state(rows: &[Value], id: &Value) -> &'static str {
-    let mut state = "uncovered";
-    for row in rows {
-        if row["required"] == true && row["criteria"].as_array().unwrap().contains(id) {
-            if row["status"] == "failed" {
-                return "blocked";
-            }
-            if row["status"] != "passed" {
-                state = "review required"
-            } else if state == "uncovered" {
-                state = "satisfied"
-            }
-        }
+    let state = rows
+        .iter()
+        .filter(|r| r["required"] == true && r["criteria"].as_array().unwrap().contains(id))
+        .map(|r| State::parse(r["status"].as_str().unwrap_or_default()).decision(true))
+        .max();
+    match state {
+        Some(Decision::Blocked) => "blocked",
+        Some(Decision::ReadyForReview) => "satisfied",
+        Some(Decision::ReviewRequired) => "review required",
+        _ => "uncovered",
     }
-    state
 }
 #[cfg(test)]
 mod tests {
@@ -260,8 +255,8 @@ mod tests {
         assert!(
             PlanRequired > Blocked && Blocked > ReviewRequired && ReviewRequired > ReadyForReview
         );
-        assert_eq!(contribution(&Evidence::Failed("x"), false), ReadyForReview);
-        assert_eq!(contribution(&Evidence::Failed("x"), true), Blocked)
+        assert_eq!(State::Failed.decision(false), ReadyForReview);
+        assert_eq!(State::Failed.decision(true), Blocked)
     }
     #[test]
     fn retry() {

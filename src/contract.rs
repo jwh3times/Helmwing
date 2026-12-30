@@ -213,6 +213,14 @@ impl Context {
             let (id, inputs) = match item {
                 Definition::Automated(c) => {
                     ensure!(
+                        !c.harness_revision.starts_with("result-v")
+                            || c.harness_revision
+                                .strip_prefix("result-v1:")
+                                .is_some_and(|v| !v.trim().is_empty()),
+                        "unsupported structured result version {}",
+                        c.id
+                    );
+                    ensure!(
                         c.inputs.contains(&c.cwd) && tools.contains_key(&c.tool),
                         "invalid cwd or tool {}",
                         c.id

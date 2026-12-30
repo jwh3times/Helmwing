@@ -93,7 +93,7 @@ def trial(root,item):
             if not any(r['check']==check and r['status']=='stale' for r in rows):raise RuntimeError('missing stale evidence')
             reason='stale'
         elif key=='M10':
-            if verified.returncode!=4 or json.loads(verified.stderr)['code']!='COLLECTOR_TIMEOUT':raise RuntimeError('missing collector timeout')
+            if verified.returncode!=4 or json.loads(verified.stderr)['code']!='CHECK_INCONCLUSIVE':raise RuntimeError('missing collector timeout')
             reason='inconclusive'
         elif check:
             observed_owner=next((r['owner'] for r in rows if r['status']=='failed' and r['check']==check),'')

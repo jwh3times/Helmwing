@@ -51,7 +51,7 @@ fn existing_state(dir: &str) -> Result<Option<File>> {
     Ok(Some(f))
 }
 
-fn privacy(findings: &mut Vec<Value>) -> Result<()> {
+pub fn privacy(findings: &mut Vec<Value>) -> Result<()> {
     // An empty .git directory in an ancestor is not a worktree. If a real
     // worktree marker exists, failure to inspect its index must fail closed.
     let in_git = std::env::current_dir()?.ancestors().any(|d| {

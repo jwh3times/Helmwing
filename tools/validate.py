@@ -79,14 +79,14 @@ seen=set()
 for row in rows:
     require(set(row['Depends on'].split())<=seen,'backlog dependency')
     seen.add(row['ID'])
-require(seen=={f'{letter}{i:02}' for letter,n in [('A',6),('B',6),('C',5),('D',3)] for i in range(1,n+1)}
+require(seen=={f'{letter}{i:02}' for letter,n in [('A',6),('B',6),('C',5),('D',3),('E',7)] for i in range(1,n+1)}
         and len(rows)==len(seen) and {x for r in rows for x in r['Requirements'].split()}=={f'R{i:02}' for i in range(1,19)},'traceability')
 for f in root.rglob('*.md'):
     if set(f.relative_to(root).parts)&{'target','vendor','.git'}: continue
     for path in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf-8')):
         if not path.startswith('https://'):
             require((f.parent/path).exists(),str(f)+' missing '+path)
-print(len(schema),'schemas and samples, 5 negative controls, 20 backlog items, 18 requirements and local links passed')
+print(len(schema),'schemas and samples, 5 negative controls, 27 backlog items, 18 requirements and local links passed')
 samples=root/'samples'
 for stem, verdict in [('blocked','blocked'),('stale','review-required'),('ready','ready-for-review'),('revised','review-required'),('reverified','ready-for-review'),('inconclusive','review-required'),('resumed','ready-for-review')]:
     report=load(samples/(stem+'.json'))
