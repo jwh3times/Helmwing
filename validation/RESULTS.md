@@ -2,6 +2,21 @@
 
 **Pause field rollout. Hold M1.** During the D review, replaying a stale mandatory observation after changing its prompt restored readiness. The engineering reproduction used disposable checkouts. No real participant was involved. Preserve [the D decision](decision.json) as the earlier study record. See [ADR 0015](../ADR/0015-Current-evidence.md) and [the pilot runbook](PILOT.md) for the E safety boundary.
 
+## E.1 engineering rerun at 81fe865
+
+The CLI still reports 0.5.0-e. Use the executable checksum to distinguish builds. The Windows x64 host (Python 3.14.5, Git 2.56.1) and network-disabled Linux x64 Bookworm container (Python 3.11.2, Git 2.39.5) used Rust 1.101.0 and identical qualification inputs. Both passed dependency policy, the frozen build, eight Rust tests, the demo and all 16 expected synthetic outcomes. Windows passed 53 Python tests and skipped three Unix cases. Linux passed all 56. Formatting and contract checks passed on Windows.
+
+| Host | Status warm p95 | HTML warm p95 |
+|---|---:|---:|
+| Windows | 1254.746 ms | 1221.712 ms |
+| Linux container | 60.400 ms | 69.248 ms |
+
+Each host credited eight of ten mismatches with zero false blocks among five valid controls. Stale and inconclusive cases withheld readiness. The undeclared consumer in X01 remained invisible. The combined scorer returned hold with zero baselines and zero pilot changes. Both runs used the same development machine.
+
+Before correction, optimized Python skipped both local shipping assertions and the retry invocation. The new regression checks caught these failures. The corrected rehearsal includes the cart's upper boundary and runs the retry under optimization. The unsigned Windows ZIP matched its checksum and the extracted guide ran. A separate disposable exercise used only instruction snapshots from two local projects. Breaking a reference in one snapshot blocked that repository and the combined check while the other retained credit. Correcting the reference and retrying restored readiness.
+
+The [review lab](REPLAY.md) reached review-required with six automated passes and no human response. This leaves the independent decision open. The [dogfooding plan](DOGFOOD.md) remains gated on clearance and consent. No project material was sent to another tool provider in this exercise.
+
 ## Independent clearance still required
 
 On a fresh operator-owned workspace, require the human observation and complete all other work. Issue and answer it. Save the response privately, change only the prompt, inspect live status, then try to reuse the response. Confirm that readiness stays withheld. Restore the original prompt and attempt the import again after the observed change. Require a fresh issued request. Repeat with changed commits, a revised plan, a replaced request, an edited answer and a v1 observation. Record host, version, input change, resulting decision, exit and any assistance. Preserve private evidence with the stop authority. No automated run counts as an independent sign-off.
