@@ -23,7 +23,28 @@ The complete rerun passed. Of 52 Python tests, 49 passed and three Linux or Unix
 | Status | 972.555 ms | 1140.549 ms | Under 3000 ms |
 | HTML report | 975.462 ms | 1152.518 ms | Under 5000 ms |
 
-Each operation used 30 warm samples after a cold run with eight repositories, 20 criteria and 40 checks. These measurements describe this Windows development host only. The scorer validated the private bundle and returned hold (exit 2) with blank study templates. Zero real cases were enrolled. No matching E Linux run, independent host isolation, manual review, clean removal, real two-tool handoff or field pilot is claimed. The engineering safety pause remains in effect.
+Each operation used 30 warm samples after a cold run with eight repositories, 20 criteria and 40 checks. These measurements describe this Windows development host only.
+
+## Linux qualification and combined decision
+
+An archive of 1285e99 ran in a network-disabled Debian Bookworm x64 container on the same Windows development machine. The source digest matched the Windows bundle. Rust 1.101.0, Git 2.39.5 and Python 3.11.2 passed dependency policy, eight Rust tests, the frozen build, all 52 Python tests, the Unicode demo, all 16 synthetic outcomes and the same scale exercise.
+
+| Operation | Warm median | Warm p95 | Target |
+|---|---:|---:|---:|
+| Status | 83.036 ms | 106.642 ms | Under 3000 ms |
+| HTML report | 82.648 ms | 109.073 ms | Under 5000 ms |
+
+The scorer accepted both private bundles and returned hold (exit 2) with the unchanged blank study templates. Both runs credited the same eight mismatches and blocked zero valid controls. X01 still produced ready-for-review with an omitted consumer. These runs cover one set of scenarios. Independent host and accessibility reviews, an unaided handoff and removal, a real two-tool correction and field validation remain open. Zero real cases were enrolled.
+
+## Windows package and replay exercise
+
+The Windows ZIP matched its checksum and the extracted executable matched the staged binary. In a fresh four-repository HW-042 fixture with mandatory human evidence, an identical response was idempotent. Edited and v1 replacements failed with exit 3 while the original valid answer retained credit. Changing the prompt, restoring it after status observed the change, replacing a request, changing the web commit and revising the plan each prevented reuse (record exit 3, status exit 2). Fresh responses restored readiness after the prompt and request exercises.
+
+The automated exercise previewed and applied history cleanup on that fixture, checked status exit 3 and removed the temporary installation. The spec, plan, workspace configuration, bindings, exported reports and repository Python sources retained their original bytes across cleanup. This was an engineering check only. The independent clearance above remains mandatory.
+
+## Synthetic SHIP-1 review
+
+Claude Code reviewed only the synthetic cart packet, cart instructions and sample code statically. It identified missing coverage at 5001 cents and the reliance on Python assertions that optimization can disable. A separate local check called both cart and quote at 4999, 5000 and 5001 cents and compared the outputs explicitly. Both returned 599, 0 and 0 cents. This exercise did not involve a second-tool correction or an independent human reviewer.
 
 ---
 
